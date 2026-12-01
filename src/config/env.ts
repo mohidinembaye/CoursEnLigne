@@ -27,6 +27,8 @@ const envSchema = z.object({
   APP_URL: z.url().default('http://localhost:3000'),
   FRONTEND_URL: z.url().default('http://localhost:5173'),
   TRUST_PROXY: trustProxy,
+  DB_DIALECT: z.enum(['mysql', 'postgres']).default('mysql'),
+  DATABASE_URL: optionalString,
   DB_HOST: z.string().default('127.0.0.1'),
   DB_PORT: z.coerce.number().int().positive().default(3306),
   DB_NAME: z.string().min(1).default('cours_alygne_auth'),

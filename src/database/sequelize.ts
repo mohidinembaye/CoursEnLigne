@@ -1,20 +1,35 @@
-import { Sequelize } from 'sequelize'
+import { Sequelize, type Options } from 'sequelize'
 import { env } from '../config/env.js'
 import { logger } from '../config/logger.js'
 
-export const sequelize = new Sequelize(env.DB_NAME, env.DB_USER, env.DB_PASSWORD, {
-  dialect: 'mysql',
-  host: env.DB_HOST,
-  port: env.DB_PORT,
+const isPostgres = env.DB_DIALECT === 'postgres' || Boolean(env.DATABASE_URL?.startsWith('postgres'))
+const dialect = isPostgres ? 'postgres' : 'mysql'
+
+const sharedOptions: Options = {
+  dialect,
   logging: env.DB_LOGGING ? (message) => logger.debug(message) : false,
-  ...(env.DB_SSL ? { dialectOptions: { ssl: { rejectUnauthorized: true } } } : {}),
+  ...(env.DB_SSL
+    ? {
+        dialectOptions: {
+          ssl: isPostgres ? { require: true, rejectUnauthorized: false } : { rejectUnauthorized: true },
+        },
+      }
+    : {}),
   define: { underscored: true, timestamps: true },
   pool: { max: 10, min: 0, acquire: 30_000, idle: 10_000 },
-})
+}
+
+export const sequelize = env.DATABASE_URL
+  ? new Sequelize(env.DATABASE_URL, sharedOptions)
+  : new Sequelize(env.DB_NAME, env.DB_USER, env.DB_PASSWORD, {
+      ...sharedOptions,
+      host: env.DB_HOST,
+      port: env.DB_PORT,
+    })
 
 export async function connectDatabase(): Promise<void> {
   await sequelize.authenticate()
-  logger.info('Connexion MySQL établie.')
+  logger.info(isPostgres ? 'Connexion PostgreSQL établie.' : 'Connexion MySQL établie.')
 }
 
 export async function disconnectDatabase(): Promise<void> {
