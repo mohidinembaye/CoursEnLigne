@@ -3341,15 +3341,20 @@ body {
   .enrollment-picker { padding: 16px; }
   .account-management__actions { align-items: stretch; flex-direction: column; }
   .form-stack { padding: 18px; }
-  .wizard-steps { padding: 12px; gap: 6px; }
-  .wizard-step-btn { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px 10px; }
-  .wizard-step-meta strong { font-size: 12px; white-space: normal; }
+  .wizard-steps { padding: 10px 12px; gap: 6px; }
+  .wizard-step-btn { flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 8px 6px; }
+  .wizard-step-meta small { display: none; }
+  .wizard-step-meta strong { font-size: 11px; white-space: normal; line-height: 1.2; }
   .wizard-content { padding: 18px; }
   .wizard-actions { align-items: stretch; flex-direction: column-reverse; }
   .wizard-actions__end { width: 100%; margin-left: 0; flex-direction: column; }
   .wizard-actions > .btn,
   .wizard-actions__end > * { width: 100%; }
   .course-review > div { grid-template-columns: 1fr; gap: 4px; }
+  .lesson-list > li { flex-direction: column; align-items: stretch; gap: 10px; }
+  .lesson-list > li .btn { width: 100%; }
+  .learner-results li { flex-direction: column; align-items: stretch; gap: 10px; }
+  .learner-results li > .flex { flex-wrap: wrap; }
 }
 
 .course-search-bar {
