@@ -55,12 +55,12 @@ module.exports = {
 
     const allTeachers = await queryInterface.sequelize.query(
       `SELECT id FROM users
-       WHERE role = 'teacher' AND is_active = 1
+       WHERE role = 'teacher' AND is_active = true
        ORDER BY email ASC;`,
       { type: queryInterface.sequelize.QueryTypes.SELECT },
     )
     const courses = await queryInterface.sequelize.query(
-      'SELECT id FROM courses WHERE is_deleted = 0 ORDER BY created_at ASC, id ASC;',
+      'SELECT id FROM courses WHERE is_deleted = false ORDER BY created_at ASC, id ASC;',
       { type: queryInterface.sequelize.QueryTypes.SELECT },
     )
     if (!allTeachers.length || !courses.length) return
