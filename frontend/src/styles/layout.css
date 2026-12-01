@@ -315,13 +315,25 @@
   .home-benefit { padding-inline: 18px; }
 }
 @media (max-width: 760px) {
-  .home-header { gap: 12px; }
-  .home-nav { order: 3; width: 100%; margin: 0; justify-content: center; gap: 22px; }
-  .home-header__actions { margin-left: auto; gap: 12px; }
+  .home-header { gap: 10px 12px; }
+  .home-nav {
+    order: 3;
+    width: 100%;
+    margin: 2px 0 0;
+    padding: 8px 0 2px;
+    border-top: 1px solid rgba(224, 226, 243, 0.85);
+    justify-content: flex-start;
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .home-nav::-webkit-scrollbar { display: none; }
+  .home-nav a { white-space: nowrap; flex-shrink: 0; font-size: var(--fs-xs); }
+  .home-header__actions { margin-left: auto; gap: 10px; }
   .home-page { padding-top: 18px; }
   .home-hero { grid-template-columns: 1fr; gap: 0; }
   .home-hero__copy { padding: 28px 0 8px; }
-  .home-hero__visual { min-height: 330px; }
+  .home-hero__visual { min-height: 330px; overflow: hidden; }
   .home-art { max-width: 430px; max-height: 360px; }
   .home-art-note { right: 2%; bottom: 10px; }
   .home-benefits { grid-template-columns: 1fr; margin: 12px 0 40px; padding: 10px 0; }
@@ -329,14 +341,15 @@
   .home-benefit + .home-benefit { border-left: 0; border-top: 1px solid var(--border); }
 }
 @media (max-width: 520px) {
-  .home-nav { justify-content: flex-start; overflow-x: auto; }
-  .home-header__actions { gap: 8px; }
+  .home-header .brand { font-size: 15px; gap: 8px; }
+  .home-header .brand__mark { width: 26px; height: 26px; font-size: 12px; }
+  .home-header__actions { gap: 6px; }
   .home-login { font-size: var(--fs-xs); }
-  .home-header__actions .btn { padding-inline: 10px; font-size: var(--fs-2xs); }
-  .home-hero h1 { font-size: 42px; }
+  .home-header__actions .btn { min-height: 34px; padding: 0 10px; font-size: 12px; white-space: nowrap; }
+  .home-hero h1 { font-size: 38px; }
   .home-hero__copy > p { font-size: var(--fs-body); }
   .home-hero__visual { min-height: 280px; }
-  .home-art { width: 112%; max-width: none; }
+  .home-art { width: 100%; max-width: none; }
   .home-art-note { right: 0; bottom: 0; }
   .home-course-cta { align-items: flex-start; flex-direction: column; padding: 24px; }
   .home-footer { align-items: flex-start; flex-wrap: wrap; gap: 10px 16px; }
