@@ -15,6 +15,9 @@ import { createRateLimiter, generalRateLimitKey } from './middlewares/rate-limit
 import { authRouter } from './modules/auth/auth.routes.js'
 import { demoRouter } from './modules/demo/demo.routes.js'
 import { userRouter } from './modules/users/user.routes.js'
+import { courseRouter } from './modules/courses/course.routes.js'
+import { enrollmentRouter } from './modules/enrollments/enrollment.routes.js'
+import { liveRouter } from './modules/live/live.routes.js'
 import { asyncHandler } from './shared/async-handler.js'
 import { sendSuccess } from './shared/api-response.js'
 
@@ -26,7 +29,24 @@ app.set('trust proxy', env.TRUST_PROXY)
 app.use(requestId)
 app.use(pinoHttp({ logger }))
 app.use(helmet())
-app.use(cors({ origin: env.FRONTEND_URL, credentials: true }))
+const allowedFrontendOrigins = new Set([env.FRONTEND_URL])
+if (env.NODE_ENV === 'development') {
+  for (const origin of [
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+    'http://localhost:5500',
+    'http://127.0.0.1:5500',
+  ]) {
+    allowedFrontendOrigins.add(origin)
+  }
+}
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedFrontendOrigins.has(origin)) return callback(null, true)
+    return callback(new Error('Origine non autorisée.'))
+  },
+  credentials: true,
+}))
 app.use(express.json({ limit: '1mb' }))
 app.use(express.urlencoded({ extended: false }))
 app.use(
@@ -54,6 +74,12 @@ app.get(
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiDocument))
 app.use('/api/auth', authRouter)
 app.use('/api/users', userRouter)
+app.use('/api/courses', courseRouter)
+app.use('/api/enrollments', enrollmentRouter)
+app.use('/api', liveRouter)
+app.use('/enrollments', enrollmentRouter)
+app.use('/api/test', enrollmentRouter)
+app.use('/test', enrollmentRouter)
 app.use('/api/demo', demoRouter)
 
 app.use(notFound)

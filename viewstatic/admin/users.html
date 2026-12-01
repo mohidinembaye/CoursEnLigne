@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Utilisateurs — Cours En Ligne</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__mark">CE</span>
+        <span>Cours En Ligne</span>
+        <span class="brand__space">Administration</span>
+      </a>
+
+      <nav class="local-nav" aria-label="Destinations de l'administration">
+        <a href="users.html" class="local-nav__link" aria-current="page">Utilisateurs</a>
+      </nav>
+
+      <div class="header-menus">
+        <details class="menu">
+          <summary class="menu__trigger">
+            Espaces
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__group">
+              <p class="menu__label">Aller à</p>
+              <a class="menu__item" href="../index.html">Portail</a>
+              <a class="menu__item" href="../learner/courses.html">Apprenant</a>
+              <a class="menu__item" href="../teacher/courses.html">Formateur</a>
+              <a class="menu__item" href="users.html" aria-current="page">Administrateur</a>
+            </div>
+            <div class="menu__group">
+              <p class="menu__label">Accès</p>
+              <a class="menu__item" href="../auth/login.html">Connexion / Inscription</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu">
+          <summary class="menu__trigger" aria-label="Mon compte">
+            <span class="avatar avatar--sm">AD</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__identity">
+              <span class="avatar">AD</span>
+              <div>
+                <p class="menu__identity-name">Administrateur Démo</p>
+                <p class="menu__identity-mail">admin@cours-alygne.test</p>
+              </div>
+            </div>
+            <div class="menu__group">
+              <a class="menu__item" href="../account/profile.html">Mon profil</a>
+              <a class="menu__item" href="../account/sessions.html">Sessions actives</a>
+              <a class="menu__item logout-link" href="../auth/login.html">Se déconnecter</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="page page--wide">
+    <div class="page-head">
+      <div>
+        <h1 class="page-head__title">Utilisateurs</h1>
+        <p class="page-head__meta">8 comptes · page 1 sur 2 · 5 par page</p>
+      </div>
+    </div>
+
+    <section class="panel mb-3">
+      <form action="users.html" method="get" class="form form--row">
+        <div class="field" style="flex: 2; min-width: 220px;">
+          <label for="f-search" class="field__label">Recherche</label>
+          <input type="search" id="f-search" name="search" class="input" placeholder="Nom ou email" maxlength="100">
+        </div>
+        <div class="field" style="flex: 1; min-width: 140px;">
+          <label for="f-role" class="field__label">Rôle</label>
+          <select id="f-role" name="role" class="select">
+            <option value="">Tous</option>
+            <option value="admin">admin</option>
+            <option value="teacher">teacher</option>
+            <option value="learner">learner</option>
+          </select>
+        </div>
+        <div class="field" style="flex: 1; min-width: 140px;">
+          <label for="f-active" class="field__label">Compte</label>
+          <select id="f-active" name="is_active" class="select">
+            <option value="">Tous</option>
+            <option value="true">Actif</option>
+            <option value="false">Désactivé</option>
+          </select>
+        </div>
+        <div class="field" style="flex: 1; min-width: 140px;">
+          <label for="f-verified" class="field__label">Email</label>
+          <select id="f-verified" name="is_verified" class="select">
+            <option value="">Tous</option>
+            <option value="true">Vérifié</option>
+            <option value="false">Non vérifié</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--secondary">Filtrer</button>
+      </form>
+    </section>
+
+    <details class="acc mb-3">
+      <summary>
+        <span>Créer un utilisateur</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="acc__body">
+        <form action="users.html" method="post" class="form" style="padding: var(--space-4)">
+          <div class="form-grid form-grid--2">
+            <div class="field">
+              <label for="u-name" class="field__label">Nom complet</label>
+              <input type="text" id="u-name" name="name" class="input" placeholder="Cheikh Diallo" minlength="2" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="u-email" class="field__label">Adresse email</label>
+              <input type="email" id="u-email" name="email" class="input" placeholder="cheikh@cours-alygne.test" maxlength="190">
+            </div>
+            <div class="field">
+              <label for="u-pwd" class="field__label">Mot de passe</label>
+              <input type="password" id="u-pwd" name="password" class="input" minlength="8">
+            </div>
+            <div class="field">
+              <label for="u-pwd2" class="field__label">Confirmation</label>
+              <input type="password" id="u-pwd2" name="password_confirmation" class="input">
+            </div>
+            <div class="field">
+              <label for="u-role" class="field__label">Rôle <span class="text-bad">*</span></label>
+              <select id="u-role" name="role" class="select">
+                <option value="teacher">teacher</option>
+                <option value="learner">learner</option>
+                <option value="admin">admin</option>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field__label">États</span>
+              <label class="checkbox"><input type="checkbox" name="is_active" checked> Compte actif</label>
+              <label class="checkbox"><input type="checkbox" name="email_verified"> Adresse email vérifiée</label>
+            </div>
+          </div>
+          <div><button type="submit" class="btn btn--primary">Créer le compte</button></div>
+        </form>
+      </div>
+    </details>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Utilisateur</th>
+            <th>Rôle</th>
+            <th>Email vérifié</th>
+            <th>Compte</th>
+            <th>Dernière connexion</th>
+            <th style="text-align:right">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="cell-title">Administrateur Démo</div><div class="cell-sub">admin@cours-alygne.test</div></td>
+            <td><span class="badge badge--neutral badge--plain">admin</span></td>
+            <td><span class="badge badge--ok">Vérifié</span></td>
+            <td><span class="badge badge--ok">Actif</span></td>
+            <td class="tabular">25 nov. 2026, 07:10</td>
+            <td><div class="table__actions"><a href="user-detail.html" class="btn btn--secondary btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Ouvrir la fiche</a></div></td>
+          </tr>
+          <tr>
+            <td><div class="cell-title">Professeur Démo</div><div class="cell-sub">teacher@cours-alygne.test</div></td>
+            <td><span class="badge badge--neutral badge--plain">teacher</span></td>
+            <td><span class="badge badge--ok">Vérifié</span></td>
+            <td><span class="badge badge--ok">Actif</span></td>
+            <td class="tabular">24 nov. 2026, 18:22</td>
+            <td><div class="table__actions"><a href="user-detail.html" class="btn btn--secondary btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Ouvrir la fiche</a></div></td>
+          </tr>
+          <tr>
+            <td><div class="cell-title">Awa Diop</div><div class="cell-sub">student1@cours-alygne.test</div></td>
+            <td><span class="badge badge--neutral badge--plain">learner</span></td>
+            <td><span class="badge badge--ok">Vérifié</span></td>
+            <td><span class="badge badge--ok">Actif</span></td>
+            <td class="tabular">23 nov. 2026, 09:40</td>
+            <td><div class="table__actions"><a href="user-detail.html" class="btn btn--secondary btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Ouvrir la fiche</a></div></td>
+          </tr>
+          <tr>
+            <td><div class="cell-title">Ibrahima Ndiaye</div><div class="cell-sub">student4@cours-alygne.test</div></td>
+            <td><span class="badge badge--neutral badge--plain">learner</span></td>
+            <td><span class="badge badge--ok">Vérifié</span></td>
+            <td><span class="badge badge--ok">Actif</span></td>
+            <td class="tabular">22 nov. 2026, 21:05</td>
+            <td><div class="table__actions"><a href="user-detail.html" class="btn btn--secondary btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Ouvrir la fiche</a></div></td>
+          </tr>
+          <tr>
+            <td><div class="cell-title">Aminata Ba</div><div class="cell-sub">student5@cours-alygne.test</div></td>
+            <td><span class="badge badge--neutral badge--plain">learner</span></td>
+            <td><span class="badge badge--warn badge--plain">Non vérifié</span></td>
+            <td><span class="badge badge--ok">Actif</span></td>
+            <td class="tabular">—</td>
+            <td><div class="table__actions"><a href="user-detail.html" class="btn btn--secondary btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Ouvrir la fiche</a></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pager" aria-label="Pagination des utilisateurs">
+      <span>meta&nbsp;: page 1 · per_page 5 · total 8 · total_pages 2</span>
+      <div class="pager__controls">
+        <span class="pager__page" aria-disabled="true">Précédent</span>
+        <a class="pager__page" href="users.html" aria-current="page">1</a>
+        <a class="pager__page" href="users.html?page=2">2</a>
+        <a class="pager__page" href="users.html?page=2">Suivant</a>
+      </div>
+    </nav>
+  </main>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/sidebar.js" defer></script>
+</body>
+</html>

@@ -5,6 +5,10 @@ import { UserService } from './user.service.js'
 
 const service = new UserService()
 
+function adminUserSummary(user: { id: string; name: string; role: UserRole; is_active: boolean }) {
+  return { id: user.id, name: user.name, role: user.role, is_active: user.is_active }
+}
+
 export const UserController = {
   async create(request: Request, response: Response) {
     const input = request.validated?.body as {
@@ -18,7 +22,7 @@ export const UserController = {
     }
     return sendSuccess(
       response,
-      await service.create(request.auth!.userId, input),
+      adminUserSummary(await service.create(request.auth!.userId, input)),
       201,
     )
   },
@@ -40,18 +44,18 @@ export const UserController = {
       ...(query.is_active === undefined ? {} : { isActive: query.is_active }),
       ...(query.is_verified === undefined ? {} : { isVerified: query.is_verified }),
     })
-    return sendSuccess(response, result.users, 200, result.pagination)
+    return sendSuccess(response, result.users.map(adminUserSummary), 200, result.pagination)
   },
 
   async show(request: Request, response: Response) {
     const { id } = request.validated?.params as { id: string }
-    return sendSuccess(response, await service.show(id))
+    return sendSuccess(response, adminUserSummary(await service.show(id)))
   },
 
   async updateRole(request: Request, response: Response) {
     const { id } = request.validated?.params as { id: string }
     const { role } = request.validated?.body as { role: UserRole }
-    return sendSuccess(response, await service.updateRole(request.auth!.userId, id, role))
+    return sendSuccess(response, adminUserSummary(await service.updateRole(request.auth!.userId, id, role)))
   },
 
   async updateActive(request: Request, response: Response) {
@@ -59,7 +63,7 @@ export const UserController = {
     const { is_active } = request.validated?.body as { is_active: boolean }
     return sendSuccess(
       response,
-      await service.updateActive(request.auth!.userId, id, is_active),
+      adminUserSummary(await service.updateActive(request.auth!.userId, id, is_active)),
     )
   },
 

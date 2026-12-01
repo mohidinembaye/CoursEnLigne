@@ -21,7 +21,9 @@
     "db:seed": "sequelize-cli db:seed:all",
     "db:reset": "sequelize-cli db:drop && sequelize-cli db:create && sequelize-cli db:migrate && sequelize-cli db:seed:all",
     "auth:cleanup": "node dist/scripts/cleanup-auth-data.js",
-    "auth:cleanup:dev": "tsx scripts/cleanup-auth-data.ts"
+    "auth:cleanup:dev": "tsx scripts/cleanup-auth-data.ts",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build"
   },
   "engines": { "node": ">=22.12.0" },
   "dependencies": {

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue — Cours En Ligne</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__mark">CE</span>
+        <span>Cours En Ligne</span>
+        <span class="brand__space">Espace apprenant</span>
+      </a>
+
+      <nav class="local-nav" aria-label="Destinations de l'espace apprenant">
+        <a href="courses.html" class="local-nav__link" aria-current="page">Catalogue</a>
+        <a href="my-enrollments.html" class="local-nav__link">Mes inscriptions</a>
+      </nav>
+
+      <div class="header-menus">
+        <details class="menu">
+          <summary class="menu__trigger">
+            Espaces
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__group">
+              <p class="menu__label">Aller à</p>
+              <a class="menu__item" href="../index.html">Portail</a>
+              <a class="menu__item" href="courses.html" aria-current="page">Apprenant</a>
+              <a class="menu__item" href="../teacher/courses.html">Formateur</a>
+              <a class="menu__item" href="../admin/users.html">Administrateur</a>
+            </div>
+            <div class="menu__group">
+              <p class="menu__label">Accès</p>
+              <a class="menu__item" href="../auth/login.html">Connexion / Inscription</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu">
+          <summary class="menu__trigger" aria-label="Mon compte">
+            <span class="avatar avatar--sm">IN</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__identity">
+              <span class="avatar">IN</span>
+              <div>
+                <p class="menu__identity-name">Ibrahima Ndiaye</p>
+                <p class="menu__identity-mail">student4@cours-alygne.test</p>
+              </div>
+            </div>
+            <div class="menu__group">
+              <a class="menu__item" href="../account/profile.html">Mon profil</a>
+              <a class="menu__item" href="../account/sessions.html">Sessions actives</a>
+              <a class="menu__item logout-link" href="../auth/login.html">Se déconnecter</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div>
+        <h1 class="page-head__title">Catalogue</h1>
+        <p class="page-head__meta">3 cours publiés · 1 inscription active</p>
+      </div>
+      <a href="my-enrollments.html" class="btn btn--secondary">Mes inscriptions</a>
+    </div>
+
+    <section class="focus-block" aria-labelledby="active-course-title">
+      <div>
+        <p class="focus-block__label">Reprendre</p>
+        <h2 class="focus-block__title" id="active-course-title">Sécurité Web &amp; Authentification JWT</h2>
+        <p class="focus-block__meta">Professeur Démo · 2 modules · 5 leçons</p>
+        <a href="course-detail.html" class="btn btn--primary">Continuer le cours</a>
+      </div>
+      <div class="focus-block__side">
+        <p class="focus-block__field"><strong>0 / 5 leçons</strong>validées</p>
+        <p class="focus-block__field"><strong>Inscrit le 20 nov. 2026</strong>En cours</p>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Cours publiés</h2>
+      <span class="section-head__count" id="catalog-count" aria-live="polite">3 cours disponibles</span>
+    </div>
+
+    <section class="course-toolbar" aria-label="Rechercher et filtrer les cours">
+      <label class="course-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+        <span class="visually-hidden">Rechercher un cours</span>
+        <input id="course-search" type="search" placeholder="Rechercher un cours…" autocomplete="off">
+      </label>
+      <div class="course-filters" role="group" aria-label="Filtrer par thème">
+        <button class="course-filter is-active" type="button" data-filter="all" aria-pressed="true">Tous les cours</button>
+        <button class="course-filter" type="button" data-filter="development" aria-pressed="false">Développement</button>
+        <button class="course-filter" type="button" data-filter="security" aria-pressed="false">Sécurité</button>
+        <button class="course-filter" type="button" data-filter="data" aria-pressed="false">Données</button>
+      </div>
+    </section>
+
+    <div class="course-grid" id="course-grid">
+      <article class="course-card" data-category="development" data-search="introduction node.js express backend api rest professeur démo">
+        <div class="course-card__visual course-card__visual--green">
+          <span class="course-card__visual-label">BACKEND · API REST</span>
+          <svg viewBox="0 0 300 150" fill="none" aria-hidden="true">
+            <circle cx="232" cy="36" r="54" fill="#D8F0D8"/>
+            <rect x="62" y="36" width="154" height="86" rx="15" fill="#168354"/>
+            <path d="m99 64-16 15 16 15m43-30 16 15-16 15m-12-39-14 49" stroke="#F0F9E8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="235" cy="101" r="22" fill="#F6A15B"/>
+            <path d="M226 101h18m-9-9v18" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="course-card__body">
+          <div class="course-card__status"><span class="badge badge--completed">Terminé</span></div>
+          <h3>Introduction à Node.js &amp; Express</h3>
+          <p class="course-card__description">Découvrez les bases du développement backend et créez vos premières API.</p>
+          <div class="course-card__meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg>2 modules</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3h8l5 5v13H3V3h5Zm0 0v5h13M7 13h10m-10 4h7"/></svg>4 leçons</span></div>
+          <div class="course-card__footer"><span class="course-instructor"><span class="course-instructor__avatar">PD</span>Professeur Démo</span><a class="course-card__link" href="course-detail.html">Revoir le cours<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="course-card course-card--featured" data-category="security" data-search="sécurité web authentification jwt backend professeur démo">
+        <div class="course-card__visual course-card__visual--coral">
+          <span class="course-card__visual-label">SÉCURITÉ WEB</span>
+          <svg viewBox="0 0 300 150" fill="none" aria-hidden="true">
+            <circle cx="151" cy="76" r="56" fill="#FFE0CC"/>
+            <path d="M151 31 205 51v35c0 34-23 53-54 65-31-12-54-31-54-65V51l54-20Z" fill="#E86A3D"/>
+            <path d="m127 77 17 17 33-36" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M72 43v18m-9-9h18m146 53v16m-8-8h16" stroke="#D2A514" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="222" cy="46" r="6" fill="#8B63B8"/>
+          </svg>
+        </div>
+        <div class="course-card__body">
+          <div class="course-card__status"><span class="badge badge--active">En cours</span><span class="course-card__progress-label">0 / 5 leçons</span></div>
+          <h3>Sécurité Web &amp; Authentification JWT</h3>
+          <p class="course-card__description">Apprenez à sécuriser vos applications et à mieux protéger les connexions.</p>
+          <div class="course-card__meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg>2 modules</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3h8l5 5v13H3V3h5Zm0 0v5h13M7 13h10m-10 4h7"/></svg>5 leçons</span></div>
+          <div class="course-card__progress"><span style="width: 0%"></span></div>
+          <div class="course-card__footer"><span class="course-instructor"><span class="course-instructor__avatar">PD</span>Professeur Démo</span><a class="course-card__link" href="course-detail.html">Continuer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+
+      <article class="course-card" data-category="data" data-search="bases données relationnelles sequelize mysql base de données professeur démo">
+        <div class="course-card__visual course-card__visual--purple">
+          <span class="course-card__visual-label">BASES DE DONNÉES</span>
+          <svg viewBox="0 0 300 150" fill="none" aria-hidden="true">
+            <circle cx="153" cy="77" r="56" fill="#E8DFF4"/>
+            <ellipse cx="153" cy="49" rx="47" ry="18" fill="#8B63B8"/>
+            <path d="M106 49v53c0 10 21 18 47 18s47-8 47-18V49" fill="#A27CC7"/>
+            <path d="M106 68c0 10 21 18 47 18s47-8 47-18m-94 18c0 10 21 18 47 18s47-8 47-18" stroke="#F6F0FC" stroke-width="4"/>
+            <ellipse cx="153" cy="49" rx="47" ry="18" stroke="#F6F0FC" stroke-width="3"/>
+            <circle cx="78" cy="105" r="7" fill="#E86A3D"/><circle cx="230" cy="46" r="5" fill="#D2A514"/>
+          </svg>
+        </div>
+        <div class="course-card__body">
+          <div class="course-card__status"><span class="badge badge--neutral badge--plain">À découvrir</span></div>
+          <h3>Bases de données relationnelles avec Sequelize &amp; MySQL</h3>
+          <p class="course-card__description">Structurez vos données et connectez une base relationnelle à votre application.</p>
+          <div class="course-card__meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg>1 module</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3h8l5 5v13H3V3h5Zm0 0v5h13M7 13h10m-10 4h7"/></svg>3 leçons</span></div>
+          <div class="course-card__footer"><span class="course-instructor"><span class="course-instructor__avatar">PD</span>Professeur Démo</span><a class="course-card__link" href="course-detail.html">Découvrir<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+
+    <p class="course-empty" id="course-empty" hidden>Aucun cours ne correspond à votre recherche. Essayez un autre mot ou un autre thème.</p>
+
+    <div class="callout callout--info mt-4">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <p><strong>Une seule formation à la fois.</strong> Terminez votre cours actuel avant d’en commencer un autre.</p>
+    </div>
+  </main>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/sidebar.js" defer></script>
+  <script src="../js/course-catalog.js" defer></script>
+</body>
+</html>

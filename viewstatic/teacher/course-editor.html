@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Éditeur de cours — Cours En Ligne</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__mark">CE</span>
+        <span>Cours En Ligne</span>
+        <span class="brand__space">Espace formateur</span>
+      </a>
+
+      <nav class="local-nav" aria-label="Destinations de l'espace formateur">
+        <a href="courses.html" class="local-nav__link" aria-current="page">Mes cours</a>
+        <a href="enrollments.html" class="local-nav__link">Inscriptions</a>
+      </nav>
+
+      <div class="header-menus">
+        <details class="menu">
+          <summary class="menu__trigger">
+            Espaces
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__group">
+              <p class="menu__label">Aller à</p>
+              <a class="menu__item" href="../index.html">Portail</a>
+              <a class="menu__item" href="../learner/courses.html">Apprenant</a>
+              <a class="menu__item" href="courses.html" aria-current="page">Formateur</a>
+              <a class="menu__item" href="../admin/users.html">Administrateur</a>
+            </div>
+            <div class="menu__group">
+              <p class="menu__label">Accès</p>
+              <a class="menu__item" href="../auth/login.html">Connexion / Inscription</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu">
+          <summary class="menu__trigger" aria-label="Mon compte">
+            <span class="avatar avatar--sm">PD</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__identity">
+              <span class="avatar">PD</span>
+              <div>
+                <p class="menu__identity-name">Professeur Démo</p>
+                <p class="menu__identity-mail">teacher@cours-alygne.test</p>
+              </div>
+            </div>
+            <div class="menu__group">
+              <a class="menu__item" href="../account/profile.html">Mon profil</a>
+              <a class="menu__item" href="../account/sessions.html">Sessions actives</a>
+              <a class="menu__item logout-link" href="../auth/login.html">Se déconnecter</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="page page--wide">
+    <a href="courses.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      Mes cours
+    </a>
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-head__title">Architecture logicielle backend</h1>
+        <p class="page-head__meta">Brouillon · 0 module · 0 leçon</p>
+      </div>
+      <div class="flex gap-1">
+        <a href="courses.html" class="btn btn--secondary">Enregistrer</a>
+        <a href="courses.html" class="btn btn--primary">Publier le cours</a>
+      </div>
+    </div>
+
+    <div class="split--editor split">
+      <aside>
+        <section class="panel">
+          <div class="panel__head">
+            <h2>Plan du cours</h2>
+            <span class="section-head__count">0 module</span>
+          </div>
+          <div class="empty">Aucun module</div>
+        </section>
+      </aside>
+
+      <div>
+        <section class="panel">
+          <div class="panel__head">
+            <h2>Informations</h2>
+            <span class="badge badge--draft badge--plain">Brouillon</span>
+          </div>
+          <form action="course-editor.html" method="post" class="form">
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="course-title" class="field__label">Titre du cours</label>
+                <input type="text" id="course-title" class="input" value="Architecture logicielle backend">
+              </div>
+              <div class="field">
+                <label for="course-status" class="field__label">État</label>
+                <select id="course-status" class="select">
+                  <option value="DRAFT" selected>Brouillon</option>
+                  <option value="PUBLISHED">Publié</option>
+                  <option value="ARCHIVED">Archivé</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="course-desc" class="field__label">Description</label>
+              <textarea id="course-desc" class="textarea">Séparation en couches : modèles, repositories, services, validation Zod, contrôleurs HTTP Express.</textarea>
+            </div>
+            <div><button type="submit" class="btn btn--primary">Enregistrer les modifications</button></div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel__head">
+            <h2>Programme</h2>
+          </div>
+
+          <details class="acc">
+            <summary>
+              <span>Ajouter un module</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="acc__body">
+              <form action="course-editor.html" method="post" class="form" style="padding: var(--space-4)">
+                <div class="field">
+                  <label for="mod-title" class="field__label">Titre du module</label>
+                  <input type="text" id="mod-title" class="input" placeholder="Module 1 — Inversion de dépendance">
+                </div>
+                <div class="field">
+                  <label for="mod-desc" class="field__label">Objectif</label>
+                  <textarea id="mod-desc" class="textarea" placeholder="Compétences visées"></textarea>
+                </div>
+                <div><button type="submit" class="btn btn--secondary">Créer le module</button></div>
+              </form>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>
+              <span>Ajouter une leçon</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="acc__body">
+              <form action="course-editor.html" method="post" class="form" style="padding: var(--space-4)">
+                <div class="field">
+                  <label for="target-mod" class="field__label">Module parent</label>
+                  <select id="target-mod" class="select">
+                    <option>Module 1 — Inversion de dépendance</option>
+                    <option>Module 2 — Tests unitaires</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="lesson-title" class="field__label">Titre de la leçon</label>
+                  <input type="text" id="lesson-title" class="input" placeholder="Concevoir une interface de repository">
+                </div>
+                <div class="field">
+                  <label for="lesson-content" class="field__label">Contenu</label>
+                  <textarea id="lesson-content" class="textarea" placeholder="Explications et exemples de code"></textarea>
+                </div>
+                <div><button type="submit" class="btn btn--secondary">Ajouter la leçon</button></div>
+              </form>
+            </div>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/sidebar.js" defer></script>
+</body>
+</html>

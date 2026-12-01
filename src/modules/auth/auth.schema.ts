@@ -45,6 +45,7 @@ export const registerSchema = z
     email: emailSchema,
     password: passwordSchema,
     password_confirmation: z.string(),
+    phone: z.string().trim().max(20).optional(),
   })
   .superRefine(passwordsMatch)
 

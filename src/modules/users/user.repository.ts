@@ -10,6 +10,7 @@ export interface CreateUserRecord {
   role?: UserRole
   isActive?: boolean
   emailVerifiedAt?: Date | null
+  phone?: string | null
 }
 
 export interface ListUsersInput {

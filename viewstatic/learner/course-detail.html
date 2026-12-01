@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sécurité Web &amp; Authentification JWT — Cours En Ligne</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__mark">CE</span>
+        <span>Cours En Ligne</span>
+        <span class="brand__space">Espace apprenant</span>
+      </a>
+
+      <nav class="local-nav" aria-label="Destinations de l'espace apprenant">
+        <a href="courses.html" class="local-nav__link" aria-current="page">Catalogue</a>
+        <a href="my-enrollments.html" class="local-nav__link">Mes inscriptions</a>
+      </nav>
+
+      <div class="header-menus">
+        <details class="menu">
+          <summary class="menu__trigger">
+            Espaces
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__group">
+              <p class="menu__label">Aller à</p>
+              <a class="menu__item" href="../index.html">Portail</a>
+              <a class="menu__item" href="courses.html" aria-current="page">Apprenant</a>
+              <a class="menu__item" href="../teacher/courses.html">Formateur</a>
+              <a class="menu__item" href="../admin/users.html">Administrateur</a>
+            </div>
+            <div class="menu__group">
+              <p class="menu__label">Accès</p>
+              <a class="menu__item" href="../auth/login.html">Connexion / Inscription</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu">
+          <summary class="menu__trigger" aria-label="Mon compte">
+            <span class="avatar avatar--sm">IN</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__identity">
+              <span class="avatar">IN</span>
+              <div>
+                <p class="menu__identity-name">Ibrahima Ndiaye</p>
+                <p class="menu__identity-mail">student4@cours-alygne.test</p>
+              </div>
+            </div>
+            <div class="menu__group">
+              <a class="menu__item" href="../account/profile.html">Mon profil</a>
+              <a class="menu__item" href="../account/sessions.html">Sessions actives</a>
+              <a class="menu__item logout-link" href="../auth/login.html">Se déconnecter</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <a href="courses.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      Catalogue
+    </a>
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-head__title">Sécurité Web &amp; Authentification JWT</h1>
+        <p class="page-head__meta">Professeur Démo · 2 modules · 5 leçons</p>
+      </div>
+      <span class="badge badge--active">Inscription active</span>
+    </div>
+
+    <div class="split">
+      <div>
+        <h2 class="mb-2">Programme</h2>
+
+        <details class="acc" open>
+          <summary>
+            <span>Module 1 · Mots de passe et protection des comptes</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="acc__body">
+            <div class="lesson">
+              <label class="lesson__title"><input type="checkbox"> Leçon 1.1 — Protéger les mots de passe enregistrés</label>
+              <span class="badge badge--neutral badge--plain">À étudier</span>
+            </div>
+            <div class="lesson">
+              <label class="lesson__title"><input type="checkbox"> Leçon 1.2 — Définir des règles de mot de passe robustes</label>
+              <span class="badge badge--neutral badge--plain">À étudier</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>
+            <span>Module 2 · Connexions et protection des sessions</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="acc__body">
+            <div class="lesson">
+              <label class="lesson__title"><input type="checkbox"> Leçon 2.1 — Comprendre les étapes d’une connexion sécurisée</label>
+              <span class="badge badge--neutral badge--plain">À étudier</span>
+            </div>
+            <div class="lesson">
+              <label class="lesson__title"><input type="checkbox"> Leçon 2.2 — Reconnaître et fermer une session suspecte</label>
+              <span class="badge badge--neutral badge--plain">À étudier</span>
+            </div>
+            <div class="lesson">
+              <label class="lesson__title"><input type="checkbox"> Leçon 2.3 — Comprendre les niveaux d’accès des utilisateurs</label>
+              <span class="badge badge--neutral badge--plain">À étudier</span>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <aside>
+        <section class="panel">
+          <div class="panel__head">
+            <h2>Votre inscription</h2>
+            <span class="badge badge--active">En cours</span>
+          </div>
+          <dl class="meta mb-3">
+            <dt>Leçons validées</dt>
+            <dd>0 sur 5</dd>
+            <dt>Inscrit le</dt>
+            <dd>20 nov. 2026</dd>
+            <dt>Terminé le</dt>
+            <dd>—</dd>
+          </dl>
+          <form action="my-enrollments.html" method="post" class="form">
+            <button type="submit" class="btn btn--primary btn--full">Enregistrer ma progression</button>
+            <a href="my-enrollments.html" class="btn btn--secondary btn--full">Voir mes inscriptions</a>
+          </form>
+          <div class="callout callout--info mt-3">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <p>Lorsque toutes les leçons sont terminées, votre inscription est validée et vous pouvez commencer une autre formation.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/sidebar.js" defer></script>
+</body>
+</html>

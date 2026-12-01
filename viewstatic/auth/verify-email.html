@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vérification d'email — Cours En Ligne</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__mark">CE</span>
+        <span>Cours En Ligne</span>
+      </a>
+      <div class="header-menus">
+        <a href="../index.html" class="btn btn--ghost btn--sm">Retour au portail</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-card__head">
+        <h1>Confirmer votre adresse email</h1>
+        <p>Une adresse vérifiée est requise pour publier des cours et gérer des inscriptions.</p>
+      </div>
+
+      <div class="callout callout--ok mb-3">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <p><strong>Compte créé.</strong> La vérification active les fonctionnalités liées à votre rôle.</p>
+      </div>
+
+      <form action="../learner/courses.html" method="post" class="form">
+        <div class="field">
+          <label for="token" class="field__label">Jeton de vérification</label>
+          <input type="text" id="token" name="token" class="input" placeholder="Saisissez le code reçu par email" autocomplete="one-time-code">
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Confirmer mon adresse email</button>
+      </form>
+
+      <p class="auth-foot">
+        Lien expiré&nbsp;? <a href="../account/profile.html" class="font-medium">Renvoyer depuis le profil</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

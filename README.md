@@ -52,6 +52,20 @@ MAIL_PASSWORD=...
 MAIL_FROM=Cours-Alygne <no-reply@example.com>
 ~~~
 
+## Lives et activités pédagogiques
+
+Les routes live sont disponibles sous `/api/lives`, `/api/live-sessions` et `/api/activities`.
+Elles couvrent la planification, l’admission des invités, l’échange de jetons LiveKit,
+les quiz/sondages, les réponses et les statistiques d’engagement. Appliquez les migrations
+avec `npm run db:migrate`, puis renseignez `LIVEKIT_URL`, `LIVEKIT_API_KEY` et
+`LIVEKIT_API_SECRET` pour démarrer des salles vidéo. Sans ces trois valeurs, la planification
+et les activités restent disponibles, mais le démarrage renvoie `LIVEKIT_NOT_CONFIGURED`.
+
+Les invités rejoignent `/api/lives/public/{slug}/join` avec leur nom et leur adresse email.
+Le jeton participant retourné ne donne accès à aucun flux vidéo avant l’admission par le
+formateur. Après admission, `/api/lives/participant/token` échange ce ticket contre un jeton
+LiveKit court.
+
 AUTH_EXPOSE_DEBUG_TOKENS=true ajoute les tokens à la réponse en développement pour faciliter Postman. Le démarrage de production refuse cette option.
 
 `TRUST_PROXY=false` convient en local. Derrière un reverse proxy maîtrisé, indiquez le nombre exact de sauts de confiance (souvent `TRUST_PROXY=1`) afin que l’adresse IP et les limiteurs restent fiables. Les limites de connexion sont calculées par couple réseau/identité, ce qui permet à une classe de 30 apprenants de partager la même connexion Internet.

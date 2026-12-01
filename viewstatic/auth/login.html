@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — Cours En Ligne</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__mark">CE</span>
+        <span>Cours En Ligne</span>
+      </a>
+      <div class="header-menus">
+        <a href="../index.html" class="btn btn--ghost btn--sm">Retour au portail</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-card__head">
+        <h1>Connexion</h1>
+        <p>Connectez-vous pour retrouver votre espace et poursuivre votre parcours.</p>
+      </div>
+
+      <form id="login-form" action="login.html" method="post" class="form">
+        <div class="field">
+          <label for="email" class="field__label">Adresse email</label>
+          <input type="email" id="email" name="email" class="input" placeholder="nom@exemple.com" autocomplete="username">
+        </div>
+
+        <div class="field">
+          <div class="flex items-baseline justify-between">
+            <label for="password" class="field__label">Mot de passe</label>
+            <a href="forgot-password.html" class="text-xs">Mot de passe oublié&nbsp;?</a>
+          </div>
+          <input type="password" id="password" name="password" class="input" placeholder="Votre mot de passe" autocomplete="current-password">
+        </div>
+
+        <p class="auth-message" role="alert" aria-live="assertive" hidden></p>
+        <button type="submit" class="btn btn--primary btn--full">Se connecter</button>
+      </form>
+
+      <section class="demo-accounts" aria-labelledby="demo-title">
+        <div class="demo-accounts__head">
+          <div>
+            <h2 id="demo-title">Comptes de démonstration</h2>
+            <p>Choisissez un profil pour remplir le formulaire.</p>
+          </div>
+          <span class="demo-accounts__badge">Démo</span>
+        </div>
+        <div class="demo-accounts__list">
+          <button class="demo-account" type="button" data-demo-email="learner@cours-alygne.test" data-demo-password="Password123!">
+            <span class="demo-account__icon" aria-hidden="true">É</span>
+            <span><strong>Apprenant</strong><small>learner@cours-alygne.test</small></span>
+            <span class="demo-account__action" aria-hidden="true">↗</span>
+          </button>
+          <button class="demo-account" type="button" data-demo-email="teacher@cours-alygne.test" data-demo-password="Password123!">
+            <span class="demo-account__icon demo-account__icon--orange" aria-hidden="true">F</span>
+            <span><strong>Formateur</strong><small>teacher@cours-alygne.test</small></span>
+            <span class="demo-account__action" aria-hidden="true">↗</span>
+          </button>
+          <button class="demo-account" type="button" data-demo-email="admin@cours-alygne.test" data-demo-password="Password123!">
+            <span class="demo-account__icon demo-account__icon--purple" aria-hidden="true">A</span>
+            <span><strong>Administrateur</strong><small>admin@cours-alygne.test</small></span>
+            <span class="demo-account__action" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <p class="demo-accounts__password">Mot de passe pour ces comptes : <code>Password123!</code></p>
+      </section>
+
+      <p class="auth-foot">
+        Pas encore de compte&nbsp;? <a href="register.html" class="font-medium">Créer un compte apprenant</a>
+      </p>
+    </section>
+  </main>
+  <script src="../js/session.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscriptions — Cours En Ligne</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__mark">CE</span>
+        <span>Cours En Ligne</span>
+        <span class="brand__space">Espace formateur</span>
+      </a>
+
+      <nav class="local-nav" aria-label="Destinations de l'espace formateur">
+        <a href="courses.html" class="local-nav__link">Mes cours</a>
+        <a href="enrollments.html" class="local-nav__link" aria-current="page">Inscriptions</a>
+      </nav>
+
+      <div class="header-menus">
+        <details class="menu">
+          <summary class="menu__trigger">
+            Espaces
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__group">
+              <p class="menu__label">Aller à</p>
+              <a class="menu__item" href="../index.html">Portail</a>
+              <a class="menu__item" href="../learner/courses.html">Apprenant</a>
+              <a class="menu__item" href="courses.html" aria-current="page">Formateur</a>
+              <a class="menu__item" href="../admin/users.html">Administrateur</a>
+            </div>
+            <div class="menu__group">
+              <p class="menu__label">Accès</p>
+              <a class="menu__item" href="../auth/login.html">Connexion / Inscription</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu">
+          <summary class="menu__trigger" aria-label="Mon compte">
+            <span class="avatar avatar--sm">PD</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__identity">
+              <span class="avatar">PD</span>
+              <div>
+                <p class="menu__identity-name">Professeur Démo</p>
+                <p class="menu__identity-mail">teacher@cours-alygne.test</p>
+              </div>
+            </div>
+            <div class="menu__group">
+              <a class="menu__item" href="../account/profile.html">Mon profil</a>
+              <a class="menu__item" href="../account/sessions.html">Sessions actives</a>
+              <a class="menu__item logout-link" href="../auth/login.html">Se déconnecter</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="page page--wide">
+    <div class="page-head">
+      <div>
+        <h1 class="page-head__title">Inscriptions</h1>
+        <p class="page-head__meta">Cours&nbsp;: Sécurité Web &amp; Authentification JWT</p>
+      </div>
+      <span class="badge badge--published badge--plain">Publié</span>
+    </div>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>Inscription groupée</h2>
+      </div>
+
+      <form action="enrollments.html" method="post" class="form">
+        <div class="field">
+          <label for="idcours" class="field__label">Cours</label>
+          <select id="idcours" name="idcours" class="select">
+            <option value="7a1290bc-48d2-43a6-a912-1f22c3bb55ee" selected>Sécurité Web &amp; Authentification JWT</option>
+            <option value="3c65238f-1981-45a7-acb4-a9b30dddc11e">Introduction à Node.js &amp; Express</option>
+            <option value="9e4412f0-82c1-4b7e-a0d3-2f5c8e91aa60">Bases de données relationnelles avec Sequelize &amp; MySQL</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="field__label">Étudiants</span>
+          <label class="checkbox"><input type="checkbox" checked> Awa Diop — disponible</label>
+          <label class="checkbox"><input type="checkbox" checked> Moussa Fall — disponible</label>
+          <label class="checkbox"><input type="checkbox"> Fatou Sow — disponible</label>
+          <label class="checkbox"><input type="checkbox" checked> Ibrahima Ndiaye — a terminé son cours précédent</label>
+          <label class="checkbox"><input type="checkbox"> Aminata Ba — suit déjà une formation</label>
+        </div>
+
+        <div class="callout callout--info">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <p><strong>Vérification automatique.</strong> Les étudiants déjà inscrits à une autre formation ne peuvent pas être ajoutés avant de l’avoir terminée.</p>
+        </div>
+
+        <div><button type="submit" class="btn btn--primary">Préparer les inscriptions</button></div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>Résultat attendu</h2>
+        <span class="section-head__count">Démonstration statique — non soumis au backend</span>
+      </div>
+      <div class="callout callout--ok">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <p>Awa Diop, Moussa Fall et Ibrahima Ndiaye sont prêts à rejoindre cette formation.</p>
+      </div>
+      <p class="note mt-2">Aminata Ba ne sera pas ajoutée tant que sa formation actuelle n’est pas terminée.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>Inscription individuelle</h2>
+      </div>
+      <form action="enrollments.html" method="post" class="form form--row">
+        <div class="field" style="flex: 1; min-width: 260px;">
+          <label for="single-user" class="field__label">Nom ou adresse email de l’apprenant</label>
+          <input type="text" id="single-user" name="user_id" class="input" placeholder="Rechercher un apprenant">
+        </div>
+        <button type="submit" class="btn btn--secondary">Inscrire cet apprenant</button>
+      </form>
+    </section>
+
+    <div class="section-head">
+      <h2>Étudiants inscrits à ce cours</h2>
+        <span class="section-head__count">3 inscrits</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Étudiant</th>
+            <th>Inscrit le</th>
+            <th>Terminé le</th>
+            <th style="text-align:right">Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="cell-title">Awa Diop</div><div class="cell-sub">student1@cours-alygne.test</div></td>
+            <td class="tabular">20 nov. 2026</td>
+            <td>—</td>
+            <td><div class="table__actions"><span class="badge badge--active">En cours</span></div></td>
+          </tr>
+          <tr>
+            <td><div class="cell-title">Moussa Fall</div><div class="cell-sub">student2@cours-alygne.test</div></td>
+            <td class="tabular">20 nov. 2026</td>
+            <td>—</td>
+            <td><div class="table__actions"><span class="badge badge--active">En cours</span></div></td>
+          </tr>
+          <tr>
+            <td><div class="cell-title">Ibrahima Ndiaye</div><div class="cell-sub">student4@cours-alygne.test</div></td>
+            <td class="tabular">20 nov. 2026</td>
+            <td>—</td>
+            <td><div class="table__actions"><span class="badge badge--active">En cours</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/sidebar.js" defer></script>
+</body>
+</html>

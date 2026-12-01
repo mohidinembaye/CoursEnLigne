@@ -25,6 +25,7 @@ export class User extends Model<InferAttributes<User>, InferCreationAttributes<U
   declare passwordChangedAt: CreationOptional<Date | null>
   declare createdAt: CreationOptional<Date>
   declare updatedAt: CreationOptional<Date>
+  declare phone: CreationOptional<string | null>
 
   static initModel(sequelize: Sequelize): typeof User {
     User.init(
@@ -42,6 +43,7 @@ export class User extends Model<InferAttributes<User>, InferCreationAttributes<U
           defaultValue: 1,
           field: 'auth_version',
         },
+        phone: { type: DataTypes.STRING(20), allowNull: true },
         failedLoginAttempts: {
           type: DataTypes.SMALLINT.UNSIGNED,
           allowNull: false,
@@ -64,6 +66,7 @@ export class User extends Model<InferAttributes<User>, InferCreationAttributes<U
       id: this.id,
       name: this.name,
       email: this.email,
+      phone: this.phone,
       role: this.role,
       is_active: this.isActive,
       email_verified: this.emailVerifiedAt !== null,

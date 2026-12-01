@@ -47,3 +47,7 @@ cleanup()
     process.exitCode = 1
   })
   .finally(() => disconnectDatabase())
+//{
+  //"email": "teacher@cours-alygne.test",
+ // "password": "Password123!"
+//}

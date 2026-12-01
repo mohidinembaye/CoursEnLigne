@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes cours — Cours En Ligne</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__mark">CE</span>
+        <span>Cours En Ligne</span>
+        <span class="brand__space">Espace formateur</span>
+      </a>
+
+      <nav class="local-nav" aria-label="Destinations de l'espace formateur">
+        <a href="courses.html" class="local-nav__link" aria-current="page">Mes cours</a>
+        <a href="enrollments.html" class="local-nav__link">Inscriptions</a>
+      </nav>
+
+      <div class="header-menus">
+        <details class="menu">
+          <summary class="menu__trigger">
+            Espaces
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__group">
+              <p class="menu__label">Aller à</p>
+              <a class="menu__item" href="../index.html">Portail</a>
+              <a class="menu__item" href="../learner/courses.html">Apprenant</a>
+              <a class="menu__item" href="courses.html" aria-current="page">Formateur</a>
+              <a class="menu__item" href="../admin/users.html">Administrateur</a>
+            </div>
+            <div class="menu__group">
+              <p class="menu__label">Accès</p>
+              <a class="menu__item" href="../auth/login.html">Connexion / Inscription</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu">
+          <summary class="menu__trigger" aria-label="Mon compte">
+            <span class="avatar avatar--sm">PD</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__identity">
+              <span class="avatar">PD</span>
+              <div>
+                <p class="menu__identity-name">Professeur Démo</p>
+                <p class="menu__identity-mail">teacher@cours-alygne.test</p>
+              </div>
+            </div>
+            <div class="menu__group">
+              <a class="menu__item" href="../account/profile.html">Mon profil</a>
+              <a class="menu__item" href="../account/sessions.html">Sessions actives</a>
+              <a class="menu__item logout-link" href="../auth/login.html">Se déconnecter</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="page page--wide">
+    <div class="page-head">
+      <div>
+        <h1 class="page-head__title">Mes cours</h1>
+        <p class="page-head__meta">4 cours · 3 publiés · 1 brouillon</p>
+      </div>
+      <a href="course-editor.html" class="btn btn--primary">Nouveau cours</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Cours</th>
+            <th>État</th>
+            <th>Programme</th>
+            <th>Créé le</th>
+            <th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="cell-title">Introduction à Node.js &amp; Express</div>
+            </td>
+            <td><span class="badge badge--published badge--plain">Publié</span></td>
+            <td>2 modules · 4 leçons</td>
+            <td class="tabular">10 nov. 2026</td>
+            <td>
+              <div class="table__actions">
+                <a href="course-editor.html" class="btn btn--secondary btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15l-1 5Z"/></svg>Modifier</a>
+                <a href="enrollments.html" class="btn btn--ghost btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m2 3a4 4 0 0 1 3 4v2"/></svg>Inscriptions</a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="cell-title">Sécurité Web &amp; Authentification JWT</div>
+            </td>
+            <td><span class="badge badge--published badge--plain">Publié</span></td>
+            <td>2 modules · 5 leçons</td>
+            <td class="tabular">12 nov. 2026</td>
+            <td>
+              <div class="table__actions">
+                <a href="course-editor.html" class="btn btn--secondary btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15l-1 5Z"/></svg>Modifier</a>
+                <a href="enrollments.html" class="btn btn--ghost btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m2 3a4 4 0 0 1 3 4v2"/></svg>Inscriptions</a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="cell-title">Bases de données relationnelles avec Sequelize &amp; MySQL</div>
+            </td>
+            <td><span class="badge badge--published badge--plain">Publié</span></td>
+            <td>1 module · 3 leçons</td>
+            <td class="tabular">15 nov. 2026</td>
+            <td>
+              <div class="table__actions">
+                <a href="course-editor.html" class="btn btn--secondary btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15l-1 5Z"/></svg>Modifier</a>
+                <a href="enrollments.html" class="btn btn--ghost btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m2 3a4 4 0 0 1 3 4v2"/></svg>Inscriptions</a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="cell-title">Architecture logicielle backend</div>
+            </td>
+            <td><span class="badge badge--draft badge--plain">Brouillon</span></td>
+            <td>0 module · 0 leçon</td>
+            <td class="tabular">22 nov. 2026</td>
+            <td>
+              <div class="table__actions">
+                <a href="course-editor.html" class="btn btn--secondary btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15l-1 5Z"/></svg>Compléter</a>
+                <a href="courses.html" class="btn btn--ghost btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>Publier</a>
+                <a href="courses.html" class="btn btn--danger btn--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>Supprimer</a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note mt-3">Seuls les brouillons peuvent être supprimés (soft-delete).</p>
+  </main>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/sidebar.js" defer></script>
+</body>
+</html>

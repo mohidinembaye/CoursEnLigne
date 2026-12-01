@@ -1,0 +1,450 @@
+================================================================================
+                    DONNEES DE TEST POSTMAN - API COURS-ALYGNE
+================================================================================
+
+BASE URL : http://localhost:3000/api
+HEADERS COMMUNS :
+  Content-Type: application/json
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN>
+
+================================================================================
+0. COMPTES DE TEST PAR DEFAUT (SEEDED DANS LA BASE)
+================================================================================
+
+Mot de passe commun pour tous les comptes : Password123!
+
+- Administrateur :
+  email: admin@cours-alygne.test
+  password: Password123!
+
+- Professeur (Enseignant) :
+  email: teacher@cours-alygne.test
+  password: Password123!
+
+- Apprenant (Étudiant) :
+  email: learner@cours-alygne.test
+  password: Password123!
+
+- Étudiant 1 (Libre, sans aucun cours actif) :
+  id: a0000000-0000-4000-8000-000000000001
+  name: Awa Diop
+  email: student1@cours-alygne.test
+  password: Password123!
+
+- Étudiant 2 (Libre, sans aucun cours actif) :
+  id: a0000000-0000-4000-8000-000000000002
+  name: Moussa Fall
+  email: student2@cours-alygne.test
+  password: Password123!
+
+- Étudiant 3 (Libre, sans aucun cours actif) :
+  id: a0000000-0000-4000-8000-000000000003
+  name: Fatou Sow
+  email: student3@cours-alygne.test
+  password: Password123!
+
+- Étudiant 4 (Cours précédent COMPLETED => Prêt pour un nouveau cours) :
+  id: a0000000-0000-4000-8000-000000000004
+  name: Ibrahima Ndiaye
+  email: student4@cours-alygne.test
+  password: Password123!
+
+- Étudiant 5 (Cours déjà en cours ACTIVE => Refus 409 Conflict) :
+  id: a0000000-0000-4000-8000-000000000005
+  name: Aminata Ba
+  email: student5@cours-alygne.test
+  password: Password123!
+
+
+================================================================================
+1. AUTHENTIFICATION
+================================================================================
+
+--------------------------------------------------------------------------------
+1.1. Connexion (Login Professeur)
+--------------------------------------------------------------------------------
+METHODE : POST
+URL     : http://localhost:3000/api/auth/login
+HEADERS :
+  Content-Type: application/json
+
+BODY (raw JSON) :
+{
+  "email": "teacher@cours-alygne.test",
+  "password": "Password123!"
+}
+
+NOTE : Récupérer le champ "accessToken" dans data.tokens.accessToken pour le mettre
+dans le header "Authorization: Bearer <accessToken>" de vos requêtes suivantes.
+
+--------------------------------------------------------------------------------
+1.2. Connexion (Login Administrateur)
+--------------------------------------------------------------------------------
+METHODE : POST
+URL     : http://localhost:3000/api/auth/login
+HEADERS :
+  Content-Type: application/json
+
+BODY (raw JSON) :
+{
+  "email": "admin@cours-alygne.test",
+  "password": "Password123!"
+}
+
+--------------------------------------------------------------------------------
+1.3. Inscription d'un nouvel utilisateur (Register)
+--------------------------------------------------------------------------------
+METHODE : POST
+URL     : http://localhost:3000/api/auth/register
+HEADERS :
+  Content-Type: application/json
+
+BODY (raw JSON) :
+{
+  "name": "Mamadou Diallo",
+  "email": "mamadou.diallo@example.com",
+  "password": "Password123!",
+  "phone": "+221771234567"
+}
+
+--------------------------------------------------------------------------------
+1.4. Rafraîchissement du token (Refresh Token)
+--------------------------------------------------------------------------------
+METHODE : POST
+URL     : http://localhost:3000/api/auth/refresh
+HEADERS :
+  Content-Type: application/json
+
+BODY (raw JSON) :
+{
+  "refresh_token": "<VOTRE_REFRESH_TOKEN>"
+}
+
+--------------------------------------------------------------------------------
+1.5. Déconnexion (Logout)
+--------------------------------------------------------------------------------
+METHODE : POST
+URL     : http://localhost:3000/api/auth/logout
+HEADERS :
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN>
+  Content-Type: application/json
+
+BODY (raw JSON) :
+{
+  "refresh_token": "<VOTRE_REFRESH_TOKEN>"
+}
+
+
+================================================================================
+2. MODULE COURSES (GESTION DES COURS)
+================================================================================
+
+--------------------------------------------------------------------------------
+2.1. Lister les cours non supprimés (avec pagination)
+--------------------------------------------------------------------------------
+METHODE : GET
+URL     : http://localhost:3000/api/courses?page=1&limit=10
+HEADERS :
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN>
+
+PARAMS (Optionnels) :
+  page  : Numéro de page (défaut : 1)
+  limit : Nombre de cours par page (défaut : 10)
+
+BODY : (aucun)
+
+--------------------------------------------------------------------------------
+2.2. Créer un nouveau cours en brouillon
+--------------------------------------------------------------------------------
+METHODE : POST
+URL     : http://localhost:3000/api/courses
+HEADERS :
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN_TEACHER>
+  Content-Type: application/json
+
+BODY 1 (Complet) :
+{
+  "title": "Maîtriser TypeScript et Clean Architecture",
+  "description": "Apprenez les design patterns, l'injection de dépendances et la séparation en couches avec TypeScript et Node.js."
+}
+
+BODY 2 (Minimal) :
+{
+  "title": "Introduction au Cloud et Docker"
+}
+
+NOTE : Renvoie le code 201 Created avec l'en-tête "Location: /api/courses/{id}".
+Le cours est systématiquement créé avec status = "DRAFT" et is_deleted = false.
+
+--------------------------------------------------------------------------------
+2.3. Consulter les détails d'un cours (avec enseignant, modules et leçons)
+--------------------------------------------------------------------------------
+METHODE : GET
+URL     : http://localhost:3000/api/courses/{{courseId}}
+HEADERS : (optionnel ou Bearer Token)
+
+Exemple d'URL avec UUID :
+http://localhost:3000/api/courses/11111111-2222-3333-4444-555555555551
+
+BODY : (aucun)
+
+--------------------------------------------------------------------------------
+2.4. Modifier un cours
+--------------------------------------------------------------------------------
+METHODE : PATCH
+URL     : http://localhost:3000/api/courses/{{courseId}}
+HEADERS :
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN_TEACHER>
+  Content-Type: application/json
+
+BODY 1 (Modification du titre et de la description) :
+{
+  "title": "Maîtriser TypeScript, NestJS et Clean Architecture",
+  "description": "Nouvelle description mise à jour avec les dernières nouveautés."
+}
+
+BODY 2 (Modification partielle du titre seul) :
+{
+  "title": "TypeScript Avancé 2026"
+}
+
+BODY 3 (Modification du statut : DRAFT, PUBLISHED ou ARCHIVED) :
+{
+  "status": "ARCHIVED"
+}
+
+--------------------------------------------------------------------------------
+2.5. Publier un cours (Bascule de brouillon à publié : status -> "PUBLISHED")
+--------------------------------------------------------------------------------
+METHODE : POST
+URL     : http://localhost:3000/api/courses/{{courseId}}/publish
+HEADERS :
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN_TEACHER>
+  Content-Type: application/json
+
+BODY : (aucun)
+
+--------------------------------------------------------------------------------
+2.6. Supprimer un brouillon (Soft Delete -> is_deleted = true)
+--------------------------------------------------------------------------------
+METHODE : DELETE
+URL     : http://localhost:3000/api/courses/{{courseId}}
+HEADERS :
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN_TEACHER>
+
+BODY : (aucun)
+
+NOTE IMPORTANTE :
+- Seuls les cours en brouillon (status = "DRAFT") peuvent être supprimés.
+- Si le cours est déjà publié ou archivé, l'API renvoie 400 Bad Request :
+  "Seuls les brouillons peuvent être supprimés."
+
+
+================================================================================
+3. MODULES PEDAGOGIQUES (AJOUTER UN MODULE A UN COURS)
+================================================================================
+
+--------------------------------------------------------------------------------
+3.1. Ajouter un module à un cours
+--------------------------------------------------------------------------------
+METHODE : POST
+URL     : http://localhost:3000/api/courses/{{courseId}}/modules
+HEADERS :
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN_TEACHER>
+  Content-Type: application/json
+
+BODY 1 (Module complet) :
+{
+  "title": "Module 1 : Principes SOLID et Inversion de Contrôle",
+  "description": "Étude détaillée des 5 principes SOLID appliqués à Node.js et Express."
+}
+
+BODY 2 (Module sans description) :
+{
+  "title": "Module 2 : Découpage Modulaire et Repositories"
+}
+
+BODY 3 (Autre exemple) :
+{
+  "title": "Module 3 : Sécurisation avancée et JWT",
+  "description": "Gestion des tokens, des sessions persistantes et du rate limiting."
+}
+
+NOTE : Pas de champ 'order'. Renvoie 201 Created avec l'en-tête "Location: /api/courses/{courseId}/modules/{moduleId}".
+
+
+================================================================================
+4. LEÇONS PEDAGOGIQUES (AJOUTER UNE LEÇON A UN MODULE)
+================================================================================
+
+--------------------------------------------------------------------------------
+4.1. Ajouter une leçon à un module
+--------------------------------------------------------------------------------
+METHODE : POST
+URL     : http://localhost:3000/api/courses/modules/{{moduleId}}/lessons
+HEADERS :
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN_TEACHER>
+  Content-Type: application/json
+
+BODY 1 (Leçon complète) :
+{
+  "title": "Leçon 1 : Le principe de Responsabilité Unique (SRP)",
+  "content": "Dans cette leçon, nous allons apprendre à découper nos contrôleurs et services pour respecter le SRP."
+}
+
+BODY 2 (Leçon avec contenu markdown) :
+{
+  "title": "Leçon 2 : Mise en place de l'ORM Sequelize",
+  "content": "### Introduction\n\nPour installer Sequelize :\n```bash\nnpm install sequelize mysql2\n```\nEnsuite, configurez vos modèles."
+}
+
+BODY 3 (Leçon avec titre seul) :
+{
+  "title": "Leçon 3 : Exercices pratiques et quiz de validation"
+}
+
+NOTE : Pas de champ 'order' ni 'duration_minutes'. Renvoie 201 Created avec l'en-tête "Location: /api/courses/modules/{moduleId}/lessons/{lessonId}".
+
+
+================================================================================
+5. MODULE ENROLLMENTS (INSCRIPTIONS ET PROGRESSION)
+================================================================================
+
+--------------------------------------------------------------------------------
+5.1. Auto-inscription d'un apprenant à un cours publié
+--------------------------------------------------------------------------------
+METHODE : POST
+URL     : http://localhost:3000/api/courses/{{courseId}}/enroll
+HEADERS :
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN_LEARNER>
+
+BODY : (aucun)
+
+NOTE : Renvoie 201 Created avec l'en-tête "Location: /api/enrollments/{enrollmentId}".
+Le cours doit être en statut "PUBLISHED". Si déjà inscrit, renvoie 409 Conflict.
+
+--------------------------------------------------------------------------------
+5.2. Lister les inscrits d'un cours
+--------------------------------------------------------------------------------
+METHODE : GET
+URL     : http://localhost:3000/api/courses/{{courseId}}/enrollments
+HEADERS :
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN_TEACHER>
+
+BODY : (aucun)
+
+NOTE : Réservé à l'enseignant propriétaire du cours ou à un administrateur.
+
+--------------------------------------------------------------------------------
+5.3. Inscrire manuellement un apprenant (Inscription administrative)
+--------------------------------------------------------------------------------
+METHODE : POST
+URL     : http://localhost:3000/api/courses/{{courseId}}/enrollments
+HEADERS :
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN_TEACHER>
+  Content-Type: application/json
+
+BODY (raw JSON) :
+{
+  "user_id": "<UUID_DE_L_APPRENANT>"
+}
+
+NOTE : Renvoie 201 Created avec l'en-tête "Location: /api/enrollments/{enrollmentId}".
+
+--------------------------------------------------------------------------------
+5.4. Consulter mes inscriptions (Apprenant connecté)
+--------------------------------------------------------------------------------
+METHODE : GET
+URL     : http://localhost:3000/api/enrollments/me
+HEADERS :
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN_LEARNER>
+
+BODY : (aucun)
+
+NOTE : Retourne tous les cours auxquels l'utilisateur est inscrit avec sa progression.
+
+--------------------------------------------------------------------------------
+5.5. Mettre à jour la progression d'une leçon (Marquer complétée)
+--------------------------------------------------------------------------------
+METHODE : PUT
+URL     : http://localhost:3000/api/enrollments/{{enrollmentId}}/lessons/{{lessonId}}/progress
+HEADERS :
+  Authorization: Bearer <VOTRE_ACCESS_TOKEN_LEARNER>
+  Content-Type: application/json
+
+BODY (raw JSON) :
+{
+  "is_completed": true
+}
+
+NOTE : Met à jour la complétion de la leçon.
+Quand toutes les leçons du cours sont complétées, le statut passe à "COMPLETED", sinon il reste "ACTIVE".
+
+
+================================================================================
+6. SCENARIOS DE TEST D'ERREURS (POUR VALIDER LA ROBUSTESSE)
+================================================================================
+
+--------------------------------------------------------------------------------
+6.1. Tentative de suppression d'un cours publié (400 Bad Request attendu)
+--------------------------------------------------------------------------------
+1. Publiez d'abord le cours :
+   POST http://localhost:3000/api/courses/{{courseId}}/publish
+2. Tentez de le supprimer :
+   DELETE http://localhost:3000/api/courses/{{courseId}}
+=> Réponse attendue :
+{
+  "success": false,
+  "error": {
+    "code": "BAD_REQUEST",
+    "message": "Seuls les brouillons peuvent être supprimés."
+  }
+}
+
+--------------------------------------------------------------------------------
+5.2. Tentative de modification par un utilisateur non propriétaire (403 Forbidden attendu)
+--------------------------------------------------------------------------------
+1. Connectez-vous avec un autre utilisateur.
+2. Tentez de faire un PATCH sur le cours d'un autre enseignant :
+   PATCH http://localhost:3000/api/courses/{{courseId}}
+=> Réponse attendue :
+{
+  "success": false,
+  "error": {
+    "code": "FORBIDDEN",
+    "message": "Vous n’avez pas l’autorisation de modifier ce cours."
+  }
+}
+
+--------------------------------------------------------------------------------
+5.3. Tentative d'accès sans token (401 Unauthorized attendu)
+--------------------------------------------------------------------------------
+GET http://localhost:3000/api/courses
+(Sans en-tête Authorization)
+=> Réponse attendue :
+{
+  "success": false,
+  "error": {
+    "code": "UNAUTHORIZED",
+    "message": "Authentification requise."
+  }
+}
+
+--------------------------------------------------------------------------------
+5.4. ID de format invalide (400 Bad Request attendu)
+--------------------------------------------------------------------------------
+GET http://localhost:3000/api/courses/id-non-valide-123
+=> Réponse attendue :
+{
+  "success": false,
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Données d’entrée invalides.",
+    "details": [
+      {
+        "field": "id",
+        "message": "Identifiant de cours invalide."
+      }
+    ]
+  }
+}

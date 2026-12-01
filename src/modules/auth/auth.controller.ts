@@ -1,5 +1,8 @@
 import type { Request, Response } from 'express'
 import { sendSuccess } from '../../shared/api-response.js'
+import { logger } from '../../config/logger.js'
+
+
 import type {
   ChangeEmailInput,
   ChangePasswordInput,
@@ -26,7 +29,9 @@ export const AuthController = {
       request.validated?.body as RegisterInput,
       sessionContext(request),
     )
-    return sendSuccess(response, result, 201)
+    logger.info({nomducompte:result.user.name},' nouveau compte creer',)
+    return   sendSuccess(response, result, 201)
+
   },
 
   async login(request: Request, response: Response) {
@@ -120,9 +125,12 @@ export const AuthController = {
   },
 
   async sessions(request: Request, response: Response) {
+    const sessions = await service.listSessions(request.auth!.userId, request.auth!.sessionId)
     return sendSuccess(
       response,
-      await service.listSessions(request.auth!.userId, request.auth!.sessionId),
+      sessions.map(({ session_id, last_used_at, expires_at, is_current }) => ({
+        session_id, last_used_at, expires_at, is_current,
+      })),
     )
   },
 

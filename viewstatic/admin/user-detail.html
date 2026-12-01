@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche utilisateur — Cours En Ligne</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__mark">CE</span>
+        <span>Cours En Ligne</span>
+        <span class="brand__space">Administration</span>
+      </a>
+
+      <nav class="local-nav" aria-label="Destinations de l'administration">
+        <a href="users.html" class="local-nav__link" aria-current="page">Utilisateurs</a>
+      </nav>
+
+      <div class="header-menus">
+        <details class="menu">
+          <summary class="menu__trigger">
+            Espaces
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__group">
+              <p class="menu__label">Aller à</p>
+              <a class="menu__item" href="../index.html">Portail</a>
+              <a class="menu__item" href="../learner/courses.html">Apprenant</a>
+              <a class="menu__item" href="../teacher/courses.html">Formateur</a>
+              <a class="menu__item" href="users.html" aria-current="page">Administrateur</a>
+            </div>
+            <div class="menu__group">
+              <p class="menu__label">Accès</p>
+              <a class="menu__item" href="../auth/login.html">Connexion / Inscription</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu">
+          <summary class="menu__trigger" aria-label="Mon compte">
+            <span class="avatar avatar--sm">AD</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="menu__panel">
+            <div class="menu__identity">
+              <span class="avatar">AD</span>
+              <div>
+                <p class="menu__identity-name">Administrateur Démo</p>
+                <p class="menu__identity-mail">admin@cours-alygne.test</p>
+              </div>
+            </div>
+            <div class="menu__group">
+              <a class="menu__item" href="../account/profile.html">Mon profil</a>
+              <a class="menu__item" href="../account/sessions.html">Sessions actives</a>
+              <a class="menu__item logout-link" href="../auth/login.html">Se déconnecter</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="page page--wide">
+    <a href="users.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      Utilisateurs
+    </a>
+
+    <div class="page-head">
+      <div class="flex items-center gap-2">
+        <span class="avatar">IN</span>
+        <div>
+          <h1 class="page-head__title">Ibrahima Ndiaye</h1>
+          <p class="page-head__meta">student4@cours-alygne.test</p>
+        </div>
+      </div>
+      <span class="badge badge--neutral badge--plain">learner</span>
+    </div>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>Compte</h2>
+      </div>
+      <dl class="meta mb-3">
+        <dt>Email vérifié</dt>
+        <dd><span class="badge badge--ok">Vérifié</span> le 16 nov. 2026</dd>
+        <dt>État du compte</dt>
+        <dd>Actif</dd>
+        <dt>Dernière connexion</dt>
+        <dd class="tabular">22 nov. 2026, 21:05</dd>
+        <dt>Créé le</dt>
+        <dd class="tabular">16 nov. 2026</dd>
+      </dl>
+
+      <div class="form-grid form-grid--3">
+        <form action="user-detail.html" method="post" class="form">
+          <div class="field">
+            <label for="role" class="field__label">Rôle</label>
+            <select id="role" name="role" class="select">
+              <option value="learner" selected>learner</option>
+              <option value="teacher">teacher</option>
+              <option value="admin">admin</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--secondary btn--sm">Appliquer le rôle</button>
+        </form>
+
+        <div class="form">
+          <p class="field__label">Activation</p>
+          <p class="text-sm text-muted">Désactiver révoque toutes les sessions de la cible.</p>
+          <button type="button" class="btn btn--danger btn--sm">Désactiver le compte</button>
+        </div>
+
+        <div class="form">
+          <p class="field__label">Sessions</p>
+        <p class="text-sm text-muted">Déconnecte cet utilisateur de tous ses appareils.</p>
+          <button type="button" class="btn btn--ghost btn--sm">Révoquer toutes les sessions</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Audit de sécurité</h2>
+      <span class="section-head__count">50 derniers événements</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Événement</th>
+            <th>Résultat</th>
+            <th>Adresse IP</th>
+            <th>Métadonnées</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tabular">22 nov. 2026, 21:05</td>
+            <td>Connexion réussie</td>
+            <td><span class="badge badge--ok">success</span></td>
+            <td>197.234.219.88</td>
+            <td>Session sécurisée</td>
+          </tr>
+          <tr>
+            <td class="tabular">22 nov. 2026, 18:45</td>
+            <td>Échec de connexion</td>
+            <td><span class="badge badge--bad">failure</span></td>
+            <td>197.234.219.88</td>
+            <td>Identifiants incorrects</td>
+          </tr>
+          <tr>
+            <td class="tabular">20 nov. 2026, 10:02</td>
+            <td>Session renouvelée</td>
+            <td><span class="badge badge--ok">success</span></td>
+            <td>197.234.219.88</td>
+            <td>Session sécurisée</td>
+          </tr>
+          <tr>
+            <td class="tabular">16 nov. 2026, 09:09</td>
+            <td>Adresse email vérifiée</td>
+            <td><span class="badge badge--ok">success</span></td>
+            <td>127.0.0.1</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td class="tabular">16 nov. 2026, 09:01</td>
+            <td>Compte créé</td>
+            <td><span class="badge badge--ok">success</span></td>
+            <td>127.0.0.1</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note mt-3">Les informations de compte et l’historique de sécurité de cet utilisateur sont affichés sur cette page.</p>
+  </main>
+  <script src="../js/session.js" defer></script>
+  <script src="../js/sidebar.js" defer></script>
+</body>
+</html>

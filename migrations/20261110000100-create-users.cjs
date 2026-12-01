@@ -21,6 +21,7 @@ module.exports = {
       password_changed_at: { type: Sequelize.DATE, allowNull: true },
       created_at: { type: Sequelize.DATE, allowNull: false },
       updated_at: { type: Sequelize.DATE, allowNull: false },
+      phone: { type: Sequelize.STRING(20), allowNull: true },
     })
 
     await queryInterface.addIndex('users', ['email'], { unique: true, name: 'users_email_uq' })

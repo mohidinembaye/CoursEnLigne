@@ -76,7 +76,9 @@ export class AuthService {
       name: input.name,
       email: input.email,
       passwordHash: await hashPassword(input.password),
+      phone: input.phone ?? null,
       role: 'learner',
+      
     })
     const verificationToken = await this.issueOneTimeToken(
       user.id,
