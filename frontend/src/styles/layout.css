@@ -351,10 +351,13 @@
   .home-header__actions .btn { min-height: 34px; padding: 0 10px; font-size: 12px; white-space: nowrap; }
   .home-hero h1 { font-size: clamp(30px, 8.5vw, 38px); }
   .home-hero__copy > p { font-size: var(--fs-body); }
+  .home-hero__actions { flex-direction: column; align-items: stretch; gap: 10px; }
+  .home-hero__actions .btn { width: 100%; min-height: 46px; }
   .home-hero__visual { min-height: 280px; }
   .home-art { width: 100%; max-width: none; }
   .home-art-note { right: 0; bottom: 0; }
   .home-course-cta { align-items: flex-start; flex-direction: column; padding: 24px; }
+  .home-course-cta .btn { width: 100%; }
   .home-footer { align-items: flex-start; flex-wrap: wrap; gap: 10px 16px; }
   .home-footer p { width: 100%; order: 3; }
 }
