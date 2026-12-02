@@ -5,7 +5,7 @@ import { CourseSearchBar } from '../components/CourseSearchBar'
 import { WorkspaceHero } from '../components/WorkspaceHero'
 import { Pagination } from '../components/Pagination'
 import { apiFetch, apiRequestFull } from '../services/api'
-import type { Course, CoursePriceFilter, Enrollment, PaginationMeta, User } from '../types'
+import type { Course, Enrollment, PaginationMeta, User } from '../types'
 
 interface LearnerCoursesPageProps {
   user: User
@@ -111,7 +111,6 @@ export function LearnerCoursesPage({ user, onLogout }: LearnerCoursesPageProps) 
   const [page, setPage] = useState(1)
   const [searchInput, setSearchInput] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
-  const [priceFilter, setPriceFilter] = useState<CoursePriceFilter>('all')
   const [loading, setLoading] = useState(true)
   const [feedback, setFeedback] = useState<string | null>(null)
 
@@ -125,8 +124,9 @@ export function LearnerCoursesPage({ user, onLogout }: LearnerCoursesPageProps) 
 
   useEffect(() => {
     let cancelled = false
-    const searchParam = debouncedSearch ? `&search=${encodeURIComponent(debouncedSearch)}` : ''
-    const priceParam = priceFilter !== 'all' ? `&price_filter=${priceFilter}` : ''
+    const isNumeric = /^\d+$/.test(debouncedSearch)
+    const searchParam = debouncedSearch && !isNumeric ? `&search=${encodeURIComponent(debouncedSearch)}` : ''
+    const priceParam = isNumeric ? `&max_price=${encodeURIComponent(debouncedSearch)}` : ''
 
     Promise.resolve()
       .then(() => {
@@ -139,21 +139,10 @@ export function LearnerCoursesPage({ user, onLogout }: LearnerCoursesPageProps) 
           apiFetch<Enrollment[]>('/api/enrollments/me'),
         ])
       })
-      .then(async ([catalogueResponse, enrollmentList]) => {
+      .then(([catalogueResponse, enrollmentList]) => {
         if (cancelled) return
-        const publishedCourses = catalogueResponse.data
         setPagination(catalogueResponse.meta ?? null)
-        const coursesWithDetails = await Promise.all(
-          publishedCourses.map(async (course) => {
-            try {
-              return await apiFetch<Course>(`/api/courses/${course.id}`)
-            } catch {
-              return course
-            }
-          }),
-        )
-        if (cancelled) return
-        setCourses(coursesWithDetails)
+        setCourses(catalogueResponse.data)
         setEnrollments(enrollmentList)
       })
       .catch((error: unknown) => {
@@ -168,7 +157,7 @@ export function LearnerCoursesPage({ user, onLogout }: LearnerCoursesPageProps) 
     return () => {
       cancelled = true
     }
-  }, [page, debouncedSearch, priceFilter])
+  }, [page, debouncedSearch])
 
   const enrollmentByCourseId = new Map<string, Enrollment>()
   for (const enrollment of enrollments) {
@@ -225,8 +214,6 @@ export function LearnerCoursesPage({ user, onLogout }: LearnerCoursesPageProps) 
         <CourseSearchBar
           value={searchInput}
           onChange={setSearchInput}
-          priceFilter={priceFilter}
-          onPriceFilterChange={(next) => { setPriceFilter(next); setPage(1) }}
           countLabel={loading ? 'Chargement…' : `${pagination?.total ?? courses.length} cours`}
         />
       </div>
@@ -288,7 +275,7 @@ export function LearnerCoursesPage({ user, onLogout }: LearnerCoursesPageProps) 
       <Pagination meta={pagination} onPageChange={setPage} />
 
       {!loading && !feedback && courses.length === 0 && (
-        <div className="course-empty"><span className="course-empty__icon" aria-hidden="true">✦</span><strong>Le catalogue se prépare</strong><p>Aucun cours publié à afficher pour le moment. Revenez bientôt découvrir les prochaines formations.</p></div>
+        <div className="course-empty"><span className="course-empty__icon" aria-hidden="true">✦</span><strong>{debouncedSearch ? 'Aucun résultat' : 'Le catalogue se prépare'}</strong><p>{/^\d+$/.test(debouncedSearch) ? `Aucun cours à moins de ${Number(debouncedSearch).toLocaleString('fr-FR')} FCFA.` : debouncedSearch ? `Aucun cours ne correspond à « ${debouncedSearch} ».` : 'Aucun cours publié à afficher pour le moment. Revenez bientôt découvrir les prochaines formations.'}</p></div>
       )}
     </AppShell>
   )

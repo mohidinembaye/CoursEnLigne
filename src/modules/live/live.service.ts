@@ -518,7 +518,12 @@ export class LiveService {
     const ticket = verifyTicket(rawTicket)
     const participant = await LiveParticipant.findOne({ where: { id: ticket.participantId, liveSessionId: ticket.liveSessionId } })
     if (!participant) throw new UnauthorizedError('Participant introuvable.', 'PARTICIPANT_NOT_FOUND')
-    if (participant.status !== 'ADMITTED') throw new ForbiddenError('Le formateur doit vous admettre dans le live avant la connexion.')
+    if (participant.status === 'DENIED') {
+      throw new ForbiddenError('Votre demande d’accès à ce live a été refusée.', 'PARTICIPANT_DENIED')
+    }
+    if (participant.status !== 'ADMITTED') {
+      throw new ForbiddenError('Le formateur doit vous admettre dans le live avant la connexion.', 'PARTICIPANT_NOT_ADMITTED')
+    }
     const session = await this.findSession(participant.liveSessionId)
     if (session.status !== 'LIVE' || !session.roomName) throw new ConflictError('La salle LiveKit n’est pas active.')
     await participant.update({ lastSeenAt: new Date() })

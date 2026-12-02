@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { CourseSearchBar } from '../components/CourseSearchBar'
 import { Pagination } from '../components/Pagination'
 import { apiRequestFull } from '../services/api'
-import type { Course, CoursePriceFilter, PaginationMeta } from '../types'
+import type { Course, PaginationMeta } from '../types'
 import { CourseArtwork, getCourseTheme } from './LearnerCoursesPage'
 
 export function CataloguePage() {
@@ -12,7 +12,6 @@ export function CataloguePage() {
   const [page, setPage] = useState(1)
   const [searchInput, setSearchInput] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
-  const [priceFilter, setPriceFilter] = useState<CoursePriceFilter>('all')
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -26,8 +25,9 @@ export function CataloguePage() {
 
   useEffect(() => {
     let cancelled = false
-    const searchParam = debouncedSearch ? `&search=${encodeURIComponent(debouncedSearch)}` : ''
-    const priceParam = priceFilter !== 'all' ? `&price_filter=${priceFilter}` : ''
+    const isNumeric = /^\d+$/.test(debouncedSearch)
+    const searchParam = debouncedSearch && !isNumeric ? `&search=${encodeURIComponent(debouncedSearch)}` : ''
+    const priceParam = isNumeric ? `&max_price=${encodeURIComponent(debouncedSearch)}` : ''
     Promise.resolve()
       .then(() => {
         if (!cancelled) setLoading(true)
@@ -45,7 +45,7 @@ export function CataloguePage() {
       })
       .finally(() => { if (!cancelled) setLoading(false) })
     return () => { cancelled = true }
-  }, [page, debouncedSearch, priceFilter])
+  }, [page, debouncedSearch])
 
   return (
     <main className="page">
@@ -65,8 +65,6 @@ export function CataloguePage() {
           <CourseSearchBar
             value={searchInput}
             onChange={setSearchInput}
-            priceFilter={priceFilter}
-            onPriceFilterChange={(next) => { setPriceFilter(next); setPage(1) }}
             countLabel={loading ? 'Chargement…' : `${meta?.total ?? courses.length} cours`}
           />
         </div>
@@ -101,9 +99,11 @@ export function CataloguePage() {
           <div className="course-empty">
             <strong>{debouncedSearch ? 'Aucun résultat' : 'Le catalogue se prépare'}</strong>
             <p>
-              {debouncedSearch
-                ? `Aucun cours ne correspond à « ${debouncedSearch} ».`
-                : 'Aucun cours publié pour le moment. Revenez bientôt.'}
+              {/^\d+$/.test(debouncedSearch)
+                ? `Aucun cours à moins de ${Number(debouncedSearch).toLocaleString('fr-FR')} FCFA.`
+                : debouncedSearch
+                  ? `Aucun cours ne correspond à « ${debouncedSearch} ».`
+                  : 'Aucun cours publié pour le moment. Revenez bientôt.'}
             </p>
           </div>
         )}

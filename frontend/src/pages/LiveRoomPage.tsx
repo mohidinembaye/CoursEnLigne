@@ -117,9 +117,12 @@ export function LiveRoomPage({ user }: { user: User | null }) {
       setError('')
     } catch (caught) {
       setLivekit(null)
-      if (caught instanceof ApiError && caught.status === 403) {
+      if (caught instanceof ApiError && caught.code === 'PARTICIPANT_DENIED') {
         setParticipant((curr) => (curr ? { ...curr, status: 'DENIED' } : curr))
-        setError(caught.message)
+        setError('')
+      } else if (caught instanceof ApiError && caught.code === 'PARTICIPANT_NOT_ADMITTED') {
+        // L'enseignant n'a pas encore admis l'élève : on reste « en attente », sans message d'erreur.
+        setError('')
       } else if (caught instanceof ApiError && caught.status === 409) {
         setSession((curr) => (curr ? { ...curr, status: 'ENDED' } : curr))
         setError(caught.message)
@@ -586,7 +589,11 @@ export function LiveRoomPage({ user }: { user: User | null }) {
                 <span className="badge badge--info">Salle d’attente</span>
                 <h2 className="mt-2">En attente d’admission</h2>
                 <p className="mt-1">
-                  Bonjour <strong>{participant?.name || name}</strong>, le formateur va bientôt vous admettre et démarrer le live. Cette page vérifie automatiquement votre accès.
+                  Bonjour <strong>{participant?.name || name}</strong>,{' '}
+                  {session?.status === 'LIVE'
+                    ? 'le direct a démarré : le formateur va bientôt valider votre accès.'
+                    : 'le formateur doit d’abord démarrer le direct, puis valider votre accès.'}{' '}
+                  Vous entrerez automatiquement dès votre admission — cette page vérifie votre accès en continu.
                 </p>
               </>
             )}

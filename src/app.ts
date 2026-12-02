@@ -46,6 +46,7 @@ app.use(cors({
     return callback(new Error('Origine non autorisée.'))
   },
   credentials: true,
+  maxAge: 86_400,
 }))
 app.use(express.json({ limit: '1mb' }))
 app.use(express.urlencoded({ extended: false }))

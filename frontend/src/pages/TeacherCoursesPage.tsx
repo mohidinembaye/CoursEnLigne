@@ -4,7 +4,7 @@ import { AppShell } from '../components/AppShell'
 import { CourseSearchBar } from '../components/CourseSearchBar'
 import { WorkspaceHero } from '../components/WorkspaceHero'
 import { apiFetch } from '../services/api'
-import type { Course, CoursePriceFilter, User } from '../types'
+import type { Course, User } from '../types'
 import { CourseArtwork, getCourseTheme } from './LearnerCoursesPage'
 
 interface TeacherCoursesPageProps {
@@ -15,7 +15,6 @@ interface TeacherCoursesPageProps {
 export function TeacherCoursesPage({ user, onLogout }: TeacherCoursesPageProps) {
   const [courses, setCourses] = useState<Course[]>([])
   const [searchQuery, setSearchQuery] = useState('')
-  const [priceFilter, setPriceFilter] = useState<CoursePriceFilter>('all')
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState<string | null>(null)
 
@@ -51,11 +50,11 @@ export function TeacherCoursesPage({ user, onLogout }: TeacherCoursesPageProps) 
 
   const publishedCount = courses.filter((course) => course.status === 'PUBLISHED').length
   const draftCount = courses.filter((course) => course.status === 'DRAFT').length
-  const normalizedSearch = searchQuery.trim().toLowerCase()
+  const term = searchQuery.trim()
+  const isNumeric = /^\d+$/.test(term)
+  const normalizedSearch = term.toLowerCase()
   const filteredCourses = courses.filter((course) => {
-    const price = course.price ?? 0
-    if (priceFilter === 'free' && price !== 0) return false
-    if (priceFilter === 'paid' && price <= 0) return false
+    if (isNumeric) return (course.price ?? 0) <= Number(term)
     if (!normalizedSearch) return true
     return (
       course.title.toLowerCase().includes(normalizedSearch) ||
@@ -96,8 +95,6 @@ export function TeacherCoursesPage({ user, onLogout }: TeacherCoursesPageProps) 
           <CourseSearchBar
             value={searchQuery}
             onChange={setSearchQuery}
-            priceFilter={priceFilter}
-            onPriceFilterChange={setPriceFilter}
             countLabel={loading ? 'Chargement' : `${filteredCourses.length} cours`}
           />
         </div>
@@ -161,8 +158,8 @@ export function TeacherCoursesPage({ user, onLogout }: TeacherCoursesPageProps) 
 
           {!loading && !message && filteredCourses.length === 0 && (
             <div className="course-empty">
-              <p>{normalizedSearch ? `Aucun cours ne correspond à « ${searchQuery.trim()} ».` : 'Aucun cours associé à ce compte formateur.'}</p>
-              {!normalizedSearch && (
+              <p>{isNumeric ? `Aucun cours à moins de ${Number(term).toLocaleString('fr-FR')} FCFA.` : normalizedSearch ? `Aucun cours ne correspond à « ${term} ».` : 'Aucun cours associé à ce compte formateur.'}</p>
+              {!normalizedSearch && !isNumeric && (
                 <Link className="btn btn--primary btn--sm mt-2" to="/teacher/courses/new">Créer mon premier cours</Link>
               )}
             </div>

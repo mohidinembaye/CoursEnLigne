@@ -1,21 +1,15 @@
-import type { CoursePriceFilter } from '../types'
-
 interface CourseSearchBarProps {
   value: string
   onChange: (value: string) => void
   placeholder?: string
   countLabel?: string
-  priceFilter?: CoursePriceFilter
-  onPriceFilterChange?: (value: CoursePriceFilter) => void
 }
 
 export function CourseSearchBar({
   value,
   onChange,
-  placeholder = 'Rechercher un cours par titre ou mot-clé…',
+  placeholder = 'Titre ou prix (FCFA)…',
   countLabel,
-  priceFilter,
-  onPriceFilterChange,
 }: CourseSearchBarProps) {
   return (
     <div className="course-search-bar">
@@ -36,7 +30,7 @@ export function CourseSearchBar({
         <input
           type="search"
           className="course-search-bar__input"
-          aria-label="Rechercher un cours"
+          aria-label="Rechercher un cours par titre ou par prix"
           placeholder={placeholder}
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -54,18 +48,6 @@ export function CourseSearchBar({
           </button>
         )}
       </div>
-      {onPriceFilterChange && (
-        <select
-          className="course-search-bar__select"
-          aria-label="Filtrer par prix"
-          value={priceFilter ?? 'all'}
-          onChange={(e) => onPriceFilterChange(e.target.value as CoursePriceFilter)}
-        >
-          <option value="all">Tous les prix</option>
-          <option value="free">Gratuit</option>
-          <option value="paid">Payant</option>
-        </select>
-      )}
       {countLabel && <span className="section-head__count">{countLabel}</span>}
     </div>
   )

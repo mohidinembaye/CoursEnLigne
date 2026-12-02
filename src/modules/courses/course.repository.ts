@@ -141,7 +141,16 @@ export class CourseRepository implements ICourseRepository {
     }
     const result = await Course.findAndCountAll({
       where,
-      include: [{ model: User, as: 'teacher' }],
+      distinct: true,
+      include: [
+        { model: User, as: 'teacher' },
+        {
+          model: CourseModule,
+          as: 'modules',
+          separate: true,
+          include: [{ model: CourseLesson, as: 'lessons' }],
+        },
+      ],
       limit,
       offset,
       order: [['createdAt', 'DESC']],
