@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs'
 
-const HASH_ROUNDS = 12
+const HASH_ROUNDS = 10
 
 export function hashPassword(password: string): Promise<string> {
   return bcrypt.hash(password, HASH_ROUNDS)

@@ -80,12 +80,14 @@ export class UserService {
       throw new ForbiddenError('Le dernier administrateur actif doit être conservé.')
     }
     const user = result.user
-    await this.sessions.revokeAllForUser(userId, 'role_changed')
-    await this.recordAudit({
-      userId,
-      eventType: 'auth.role.changed',
-      metadata: { actor_id: actorId, previous_role: target.role, role },
-    })
+    await Promise.all([
+      this.sessions.revokeAllForUser(userId, 'role_changed'),
+      this.recordAudit({
+        userId,
+        eventType: 'auth.role.changed',
+        metadata: { actor_id: actorId, previous_role: target.role, role },
+      }),
+    ])
     return user.toSafeJSON()
   }
 
@@ -111,13 +113,15 @@ export class UserService {
 
   async revokeSessions(actorId: string, userId: string) {
     const target = await this.requireUser(userId)
-    await this.sessions.revokeAllForUser(userId, 'admin_revoked')
-    await this.users.bumpAuthVersion(userId)
-    await this.recordAudit({
-      userId,
-      eventType: 'auth.sessions.admin_revoked',
-      metadata: { actor_id: actorId },
-    })
+    await Promise.all([
+      this.sessions.revokeAllForUser(userId, 'admin_revoked'),
+      this.users.bumpAuthVersion(userId),
+      this.recordAudit({
+        userId,
+        eventType: 'auth.sessions.admin_revoked',
+        metadata: { actor_id: actorId },
+      }),
+    ])
     return { message: `Sessions de ${target.name} révoquées.` }
   }
 

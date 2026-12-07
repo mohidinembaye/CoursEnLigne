@@ -47,7 +47,13 @@ import {
   type NewRefreshToken,
 } from './refresh-token.repository.js'
 
-const dummyPasswordHash = hashPassword('InvalidPassword123!')
+let dummyPasswordHashPromise: Promise<string> | null = null
+function getDummyPasswordHash(): Promise<string> {
+  if (!dummyPasswordHashPromise) {
+    dummyPasswordHashPromise = hashPassword('InvalidPassword123!')
+  }
+  return dummyPasswordHashPromise
+}
 
 export interface SessionContext {
   ipAddress?: string | null
@@ -78,17 +84,18 @@ export class AuthService {
       passwordHash: await hashPassword(input.password),
       phone: input.phone ?? null,
       role: 'learner',
-      
     })
-    const verificationToken = await this.issueOneTimeToken(
-      user.id,
-      'verify_email',
-      env.EMAIL_VERIFICATION_TTL_MINUTES,
-      context,
-      user.email,
-    )
+    const [verificationToken, tokens] = await Promise.all([
+      this.issueOneTimeToken(
+        user.id,
+        'verify_email',
+        env.EMAIL_VERIFICATION_TTL_MINUTES,
+        context,
+        user.email,
+      ),
+      this.issueTokens(user, context),
+    ])
     await this.mail.sendEmailVerification(user, verificationToken)
-    const tokens = await this.issueTokens(user, context)
     await this.recordAudit('auth.registered', 'success', user.id, user.email, context)
 
     return {
@@ -104,7 +111,7 @@ export class AuthService {
 
   async login(input: LoginInput, context: SessionContext) {
     const user = await this.users.findByEmail(input.email)
-    const hash = user?.passwordHash ?? (await dummyPasswordHash)
+    const hash = user?.passwordHash ?? (await getDummyPasswordHash())
     const validPassword = await verifyPassword(input.password, hash)
     const now = new Date()
 
@@ -122,10 +129,12 @@ export class AuthService {
           attempts >= env.LOGIN_MAX_ATTEMPTS
             ? new Date(now.getTime() + env.LOGIN_LOCK_MINUTES * 60_000)
             : null
-        await this.users.recordLoginFailure(user.id, attempts, lockedUntil)
-        await this.recordAudit('auth.login.failed', 'failure', user.id, user.email, context, {
-          reason: lockedUntil ? 'too_many_attempts' : 'invalid_credentials',
-        })
+        await Promise.all([
+          this.users.recordLoginFailure(user.id, attempts, lockedUntil),
+          this.recordAudit('auth.login.failed', 'failure', user.id, user.email, context, {
+            reason: lockedUntil ? 'too_many_attempts' : 'invalid_credentials',
+          }),
+        ])
         if (lockedUntil) throw new TooManyRequestsError('Ce compte est temporairement verrouillé.')
       } else {
         await this.recordAudit('auth.login.failed', 'failure', user?.id, input.email, context, {
@@ -135,12 +144,20 @@ export class AuthService {
       throw new UnauthorizedError('Email ou mot de passe incorrect.', 'INVALID_CREDENTIALS')
     }
 
-    const updatedUser = (await this.users.recordLoginSuccess(user.id, now)) ?? user
-    const tokens = await this.issueTokens(updatedUser, context)
-    await this.recordAudit('auth.login.succeeded', 'success', user.id, user.email, context, {
-      session_id: tokens.session_id,
-    })
-    return { user: updatedUser.toSafeJSON(), ...tokens }
+    const sessionId = randomUUID()
+    const refresh = this.buildRefreshRecord(user.id, sessionId, user.authVersion, context)
+    const [updatedUser] = await Promise.all([
+      this.users.recordLoginSuccess(user.id, now),
+      this.refreshTokens.create(refresh.record),
+      this.recordAudit('auth.login.succeeded', 'success', user.id, user.email, context, {
+        session_id: sessionId,
+      }),
+    ])
+    const resolvedUser = updatedUser ?? user
+    return {
+      user: resolvedUser.toSafeJSON(),
+      ...this.tokenPair(resolvedUser, sessionId, refresh.rawToken),
+    }
   }
 
   async refresh(rawToken: string, context: SessionContext) {
@@ -201,8 +218,10 @@ export class AuthService {
   async logout(rawToken: string, context: SessionContext): Promise<void> {
     const current = await this.refreshTokens.findByHash(hashToken(rawToken))
     if (!current) return
-    await this.refreshTokens.revokeFamily(current.sessionId, 'logout')
-    const user = await this.users.findById(current.userId)
+    const [, user] = await Promise.all([
+      this.refreshTokens.revokeFamily(current.sessionId, 'logout'),
+      this.users.findById(current.userId),
+    ])
     await this.recordAudit('auth.logout', 'success', current.userId, user?.email, context, {
       session_id: current.sessionId,
     })
@@ -210,9 +229,11 @@ export class AuthService {
 
   async logoutAll(userId: string, context: SessionContext): Promise<void> {
     const user = await this.requireUser(userId)
-    await this.refreshTokens.revokeAllForUser(userId, 'logout_all')
-    await this.users.bumpAuthVersion(userId)
-    await this.recordAudit('auth.logout_all', 'success', userId, user.email, context)
+    await Promise.all([
+      this.refreshTokens.revokeAllForUser(userId, 'logout_all'),
+      this.users.bumpAuthVersion(userId),
+      this.recordAudit('auth.logout_all', 'success', userId, user.email, context),
+    ])
   }
 
   async me(userId: string) {
@@ -235,9 +256,11 @@ export class AuthService {
     }
 
     await this.users.updatePassword(userId, await hashPassword(input.password), new Date())
-    await this.oneTimeTokens.invalidateForUser(userId, 'reset_password')
-    await this.refreshTokens.revokeAllForUser(userId, 'password_changed')
-    await this.recordAudit('auth.password.changed', 'success', userId, user.email, context)
+    await Promise.all([
+      this.oneTimeTokens.invalidateForUser(userId, 'reset_password'),
+      this.refreshTokens.revokeAllForUser(userId, 'password_changed'),
+      this.recordAudit('auth.password.changed', 'success', userId, user.email, context),
+    ])
     return { message: 'Mot de passe modifié. Reconnectez-vous sur vos appareils.' }
   }
 
@@ -302,9 +325,11 @@ export class AuthService {
     // un lien encore valable.
     if (!(await this.oneTimeTokens.claim(token.id))) throw new GoneError()
 
-    await this.users.updatePassword(user.id, passwordHash, new Date())
-    await this.refreshTokens.revokeAllForUser(user.id, 'password_reset')
-    await this.recordAudit('auth.password.reset', 'success', user.id, user.email, context)
+    await Promise.all([
+      this.users.updatePassword(user.id, passwordHash, new Date()),
+      this.refreshTokens.revokeAllForUser(user.id, 'password_reset'),
+      this.recordAudit('auth.password.reset', 'success', user.id, user.email, context),
+    ])
     return { message: 'Mot de passe réinitialisé. Vous pouvez maintenant vous connecter.' }
   }
 
@@ -341,8 +366,10 @@ export class AuthService {
     // Ne consommer le lien qu'après avoir vérifié que sa cible existe encore.
     if (!(await this.oneTimeTokens.claim(token.id))) throw new GoneError()
 
-    await this.users.markEmailVerified(user.id, new Date())
-    await this.recordAudit('auth.email.verified', 'success', user.id, user.email, context)
+    await Promise.all([
+      this.users.markEmailVerified(user.id, new Date()),
+      this.recordAudit('auth.email.verified', 'success', user.id, user.email, context),
+    ])
     return { message: 'Adresse email vérifiée avec succès.' }
   }
 
@@ -358,15 +385,17 @@ export class AuthService {
 
     const updated = await this.users.changeEmail(user.id, input.email)
     if (!updated) throw new NotFoundError('Utilisateur introuvable.')
-    await this.oneTimeTokens.invalidateForUser(user.id, 'reset_password')
-    await this.refreshTokens.revokeAllForUser(user.id, 'email_changed')
-    const rawToken = await this.issueOneTimeToken(
-      user.id,
-      'verify_email',
-      env.EMAIL_VERIFICATION_TTL_MINUTES,
-      context,
-      updated.email,
-    )
+    const [, , rawToken] = await Promise.all([
+      this.oneTimeTokens.invalidateForUser(user.id, 'reset_password'),
+      this.refreshTokens.revokeAllForUser(user.id, 'email_changed'),
+      this.issueOneTimeToken(
+        user.id,
+        'verify_email',
+        env.EMAIL_VERIFICATION_TTL_MINUTES,
+        context,
+        updated.email,
+      ),
+    ])
     await this.mail.sendEmailVerification(updated, rawToken)
     await this.recordAudit('auth.email.changed', 'success', user.id, updated.email, context)
     return {
@@ -407,10 +436,12 @@ export class AuthService {
     if (!(await verifyPassword(currentPassword, user.passwordHash))) {
       throw new UnauthorizedError('Le mot de passe actuel est incorrect.', 'INVALID_PASSWORD')
     }
-    await this.users.updateActive(userId, false)
-    await this.refreshTokens.revokeAllForUser(userId, 'account_deactivated')
-    await this.oneTimeTokens.invalidateForUser(userId)
-    await this.recordAudit('auth.account.deactivated', 'success', userId, user.email, context)
+    await Promise.all([
+      this.users.updateActive(userId, false),
+      this.refreshTokens.revokeAllForUser(userId, 'account_deactivated'),
+      this.oneTimeTokens.invalidateForUser(userId),
+      this.recordAudit('auth.account.deactivated', 'success', userId, user.email, context),
+    ])
     return { message: 'Compte désactivé.' }
   }
 

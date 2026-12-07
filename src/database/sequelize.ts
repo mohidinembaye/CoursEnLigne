@@ -16,7 +16,12 @@ const sharedOptions: Options = {
       }
     : {}),
   define: { underscored: true, timestamps: true },
-  pool: { max: 10, min: 0, acquire: 30_000, idle: 10_000 },
+  pool: {
+    max: 10,
+    min: env.NODE_ENV === 'test' ? 0 : 1,
+    acquire: 30_000,
+    idle: 60_000,
+  },
 }
 
 export const sequelize = env.DATABASE_URL

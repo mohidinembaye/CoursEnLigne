@@ -17,7 +17,7 @@ const demoEmails = [
 module.exports = {
   async up(queryInterface) {
     const now = new Date()
-    const passwordHash = await bcrypt.hash('Password123!', 12)
+    const passwordHash = await bcrypt.hash('Password123!', 10)
 
     await queryInterface.bulkDelete('users', {
       email: demoEmails,

@@ -28,7 +28,10 @@ export class EnrollmentService {
   ) {}
 
   async selfEnroll(courseId: string, actor: EnrollmentActor) {
-    const course = await this.courses.findById(courseId)
+    const [course, existing] = await Promise.all([
+      this.courses.findById(courseId),
+      this.enrollments.findByUserAndCourse(actor.userId, courseId),
+    ])
     if (!course || course.isDeleted) {
       throw new NotFoundError('Cours introuvable.')
     }
@@ -41,7 +44,6 @@ export class EnrollmentService {
       throw new ForbiddenError('Ce cours est payant. Contactez le formateur ou l’administration pour finaliser votre inscription.')
     }
 
-    const existing = await this.enrollments.findByUserAndCourse(actor.userId, courseId)
     if (existing) {
       throw new ConflictError('Vous êtes déjà inscrit à ce cours.')
     }
@@ -81,7 +83,11 @@ export class EnrollmentService {
     actor: EnrollmentActor,
     input: ManualEnrollInput,
   ) {
-    const course = await this.courses.findById(courseId)
+    const [course, targetUser, existing] = await Promise.all([
+      this.courses.findById(courseId),
+      this.users.findById(input.user_id),
+      this.enrollments.findByUserAndCourse(input.user_id, courseId),
+    ])
     if (!course || course.isDeleted) {
       throw new NotFoundError('Cours introuvable.')
     }
@@ -92,7 +98,6 @@ export class EnrollmentService {
       'Vous n’avez pas l’autorisation d’inscrire des apprenants à ce cours.',
     )
 
-    const targetUser = await this.users.findById(input.user_id)
     if (!targetUser || !targetUser.isActive || targetUser.role !== 'learner') {
       throw new NotFoundError('Apprenant introuvable ou compte désactivé.')
     }
@@ -101,7 +106,6 @@ export class EnrollmentService {
       throw new BadRequestError('Impossible d’inscrire un apprenant à un cours non publié.')
     }
 
-    const existing = await this.enrollments.findByUserAndCourse(input.user_id, courseId)
     if (existing) {
       throw new ConflictError('Cet apprenant est déjà inscrit à ce cours.')
     }
