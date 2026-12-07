@@ -5,6 +5,7 @@ import { CourseSearchBar } from '../components/CourseSearchBar'
 import { WorkspaceHero } from '../components/WorkspaceHero'
 import { apiFetch } from '../services/api'
 import type { Course, User } from '../types'
+import { matchesSearch, normalizeSearch } from '../utils/search'
 import { CourseArtwork, getCourseTheme } from './LearnerCoursesPage'
 
 interface TeacherCoursesPageProps {
@@ -52,14 +53,11 @@ export function TeacherCoursesPage({ user, onLogout }: TeacherCoursesPageProps) 
   const draftCount = courses.filter((course) => course.status === 'DRAFT').length
   const term = searchQuery.trim()
   const isNumeric = /^\d+$/.test(term)
-  const normalizedSearch = term.toLowerCase()
+  const normalizedSearch = normalizeSearch(term)
   const filteredCourses = courses.filter((course) => {
     if (isNumeric) return (course.price ?? 0) <= Number(term)
     if (!normalizedSearch) return true
-    return (
-      course.title.toLowerCase().includes(normalizedSearch) ||
-      (course.description?.toLowerCase().includes(normalizedSearch) ?? false)
-    )
+    return matchesSearch(course.title, normalizedSearch) || matchesSearch(course.description, normalizedSearch)
   })
 
   return (

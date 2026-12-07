@@ -4,6 +4,7 @@ import {
   NotFoundError,
 } from '../../shared/errors.js'
 import { Op } from 'sequelize'
+import { caseInsensitiveLike, normalizeSearchTerm } from '../../shared/search.js'
 import { User } from '../users/user.model.js'
 import { CourseEnrollment } from '../enrollments/enrollment.model.js'
 import { CourseRepository, type ICourseRepository } from './course.repository.js'
@@ -43,7 +44,7 @@ export class CourseService {
   }
 
   async listPublished(page = 1, limit = 10, search?: string, priceFilter?: 'free' | 'paid', maxPrice?: number) {
-    const term = search?.trim().toLowerCase() || undefined
+    const term = normalizeSearchTerm(search) || undefined
     const result = this.courses.listPublished
       ? await this.courses.listPublished(page, limit, term, priceFilter, maxPrice)
       : null
@@ -57,8 +58,8 @@ export class CourseService {
           if (maxPrice !== undefined && price > maxPrice) return false
           if (!term) return true
           return (
-            course.title.toLowerCase().includes(term) ||
-            (course.description?.toLowerCase().includes(term) ?? false)
+            normalizeSearchTerm(course.title).includes(term) ||
+            normalizeSearchTerm(course.description).includes(term)
           )
         })
     return {
@@ -89,9 +90,8 @@ export class CourseService {
       attributes: ['userId'],
     })
     const enrolledIds = new Set(enrolled.map((enrollment) => enrollment.userId))
-    const safeSearch = search.replace(/[\\%_]/g, '\\$&')
     const candidates = await User.findAll({
-      where: { role: 'learner', isActive: true, name: { [Op.like]: `%${safeSearch}%` } },
+      where: { role: 'learner', isActive: true, [Op.and]: [caseInsensitiveLike('name', search)] },
       attributes: ['id', 'name'],
       order: [['name', 'ASC']],
       limit: 250,

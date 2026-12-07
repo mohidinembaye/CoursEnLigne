@@ -4,6 +4,7 @@ import { AppShell } from '../components/AppShell'
 import { CourseSearchBar } from '../components/CourseSearchBar'
 import { apiFetch } from '../services/api'
 import type { Enrollment, User } from '../types'
+import { matchesSearch, normalizeSearch } from '../utils/search'
 
 export function LearnerEnrollmentsPage({ user, onLogout }: { user: User; onLogout: () => Promise<void> }) {
   const [items, setItems] = useState<Enrollment[]>([])
@@ -13,14 +14,11 @@ export function LearnerEnrollmentsPage({ user, onLogout }: { user: User; onLogou
   useEffect(() => { let alive = true; apiFetch<Enrollment[]>('/api/enrollments/me').then((data) => { if (alive) setItems(data) }).catch((e: unknown) => { if (alive) setError(e instanceof Error ? e.message : 'Impossible de charger les inscriptions.') }).finally(() => { if (alive) setLoading(false) }); return () => { alive = false } }, [])
   const term = searchQuery.trim()
   const isNumeric = /^\d+$/.test(term)
-  const normalizedSearch = term.toLowerCase()
+  const normalizedSearch = normalizeSearch(term)
   const filteredItems = items.filter((item) => {
     if (isNumeric) return (item.course?.price ?? 0) <= Number(term)
     if (!normalizedSearch) return true
-    return (
-      (item.course?.title?.toLowerCase().includes(normalizedSearch) ?? false) ||
-      (item.course?.description?.toLowerCase().includes(normalizedSearch) ?? false)
-    )
+    return matchesSearch(item.course?.title, normalizedSearch) || matchesSearch(item.course?.description, normalizedSearch)
   })
   const active = filteredItems.filter((item) => item.status === 'ACTIVE')
   return <AppShell user={user} onLogout={onLogout} spaceLabel="Espace apprenant" localNav={[{ label: 'Catalogue', to: '/learner/courses' }, { label: 'Mes inscriptions', to: '/learner/enrollments' }]}>

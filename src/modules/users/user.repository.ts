@@ -1,5 +1,6 @@
 import { Op, type WhereOptions } from 'sequelize'
 import { sequelize } from '../../database/sequelize.js'
+import { caseInsensitiveLike, normalizeSearchTerm } from '../../shared/search.js'
 import type { UserRole } from './user.model.js'
 import { User } from './user.model.js'
 
@@ -111,6 +112,7 @@ export class UserRepository implements IUserRepository {
   }
 
   async list(input: ListUsersInput) {
+    const search = normalizeSearchTerm(input.search)
     const where: WhereOptions = {
       ...(input.role ? { role: input.role } : {}),
       ...(input.isActive === undefined ? {} : { isActive: input.isActive }),
@@ -119,11 +121,11 @@ export class UserRepository implements IUserRepository {
         : {
             emailVerifiedAt: input.isVerified ? { [Op.ne]: null } : { [Op.is]: null },
           }),
-      ...(input.search
+      ...(search
         ? {
             [Op.or]: [
-              { name: { [Op.like]: `%${input.search}%` } },
-              { email: { [Op.like]: `%${input.search}%` } },
+              caseInsensitiveLike('name', search),
+              caseInsensitiveLike('email', search),
             ],
           }
         : {}),

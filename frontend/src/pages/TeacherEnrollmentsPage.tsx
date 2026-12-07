@@ -35,7 +35,7 @@ export function TeacherEnrollmentsPage({ user, onLogout }: { user: User; onLogou
     if (!selectedCourse || search.trim().length < 2) return () => { alive = false }
     const timer = window.setTimeout(() => {
       setSearching(true)
-      apiFetch<LearnerChoice[]>(`/api/courses/${selectedCourse}/learners?search=${encodeURIComponent(search.trim())}`)
+      apiFetch<LearnerChoice[]>(`/api/courses/${selectedCourse}/learners?search=${encodeURIComponent(search.trim().toLowerCase())}`)
         .then((items) => { if (alive) setMatches(items) })
         .catch((caught: unknown) => { if (alive) setError(caught instanceof Error ? caught.message : 'Impossible de rechercher des apprenants.') })
         .finally(() => { if (alive) setSearching(false) })

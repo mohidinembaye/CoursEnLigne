@@ -1,4 +1,5 @@
 import { Op } from 'sequelize'
+import { caseInsensitiveLike, normalizeSearchTerm } from '../../shared/search.js'
 import { User } from '../users/user.model.js'
 import { CourseLesson } from './course-lesson.model.js'
 import { CourseModule } from './course-module.model.js'
@@ -117,7 +118,7 @@ export class CourseRepository implements ICourseRepository {
     maxPrice?: number,
   ): Promise<{ courses: Course[]; total: number }> {
     const offset = (page - 1) * limit
-    const term = search?.trim()
+    const term = normalizeSearchTerm(search)
     const priceConditions: Record<string, unknown> = {}
     if (priceFilter === 'free') {
       priceConditions.price = 0
@@ -133,8 +134,8 @@ export class CourseRepository implements ICourseRepository {
       ...(term
         ? {
             [Op.or]: [
-              { title: { [Op.like]: `%${term}%` } },
-              { description: { [Op.like]: `%${term}%` } },
+              caseInsensitiveLike('Course.title', term),
+              caseInsensitiveLike('Course.description', term),
             ],
           }
         : {}),

@@ -27,7 +27,7 @@ export function CataloguePage() {
   useEffect(() => {
     let cancelled = false
     const isNumeric = /^\d+$/.test(debouncedSearch)
-    const searchParam = debouncedSearch && !isNumeric ? `&search=${encodeURIComponent(debouncedSearch)}` : ''
+    const searchParam = debouncedSearch && !isNumeric ? `&search=${encodeURIComponent(debouncedSearch.toLowerCase())}` : ''
     const priceParam = isNumeric ? `&max_price=${encodeURIComponent(debouncedSearch)}` : ''
     Promise.resolve()
       .then(() => {
