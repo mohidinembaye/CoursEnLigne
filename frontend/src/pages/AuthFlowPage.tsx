@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { BrandMark } from '../components/BrandMark'
 import { apiFetch } from '../services/api'
 
 type AuthFlow = 'register' | 'forgot' | 'reset' | 'verify'
@@ -197,7 +198,7 @@ export function AuthFlowPage({ flow }: { flow: AuthFlow }) {
   const step2Valid = step1Valid && validateRegisterStep(2) === null
 
   return <>
-    <header className="site-header"><div className="site-header__inner"><Link to="/" className="brand"><span className="brand__mark">CE</span><span>Cours En Ligne</span></Link><div className="header-menus"><Link to="/" className="btn btn--ghost btn--sm">Retour au portail</Link></div></div></header>
+    <header className="site-header"><div className="site-header__inner"><Link to="/" className="brand"><BrandMark /><span>Cours En Ligne</span></Link><div className="header-menus"><Link to="/" className="btn btn--ghost btn--sm">Retour au portail</Link></div></div></header>
     <main className={`auth-shell${flow === 'register' ? ' auth-shell--wizard' : ''}`}>
       {flow === 'register' ? (
         <section className="auth-card auth-card--wizard">

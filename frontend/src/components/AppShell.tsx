@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ROLE_HOMES } from '../services/api'
 import type { User, UserRole } from '../types'
+import { BrandMark } from './BrandMark'
 
 interface NavItem {
   label: string
@@ -191,7 +192,7 @@ export function AppShell({
     <>
       <aside className="app-sidebar" id="app-sidebar" aria-label="Navigation de l’application">
         <Link className="sidebar-brand" to="/" onClick={() => setSidebarOpen(false)}>
-          <span className="sidebar-brand__mark">CE</span>
+          <BrandMark className="sidebar-brand__mark" />
           <span>
             <strong>Cours En Ligne</strong>
             <small>VOTRE ESPACE DE FORMATION</small>
@@ -276,7 +277,7 @@ export function AppShell({
           </button>
 
           <Link to="/" className="brand">
-            <span className="brand__mark">CE</span>
+            <BrandMark />
             <span>Cours En Ligne</span>
             <span className="brand__space">{spaceLabel}</span>
           </Link>

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { BrandGlyph } from '../components/BrandMark'
 import { ROLE_HOMES } from '../services/api'
 import type { User } from '../types'
 
@@ -117,10 +118,7 @@ export function LoginPage({ user, isLoading, onLogin }: LoginPageProps) {
 
           <section className="auth-card auth-card--login" aria-labelledby="login-title">
             <div className="auth-card__mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z" />
-                <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h7" />
-              </svg>
+              <BrandGlyph />
             </div>
             <div className="auth-card__head">
               <p className="auth-card__eyebrow">ACCÈS À VOTRE ESPACE</p>

@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
+import { BrandMark } from '../components/BrandMark'
 import { ROLE_HOMES } from '../services/api'
 import type { User } from '../types'
 
@@ -21,7 +22,7 @@ export function HomePage({ user, onLogout }: HomePageProps) {
       <header className="site-header">
         <div className="site-header__inner home-header">
           <Link to="/" className="brand" aria-label="Cours En Ligne, accueil">
-            <span className="brand__mark">CE</span>
+            <BrandMark />
             <span>Cours En Ligne</span>
           </Link>
 
@@ -327,7 +328,7 @@ export function HomePage({ user, onLogout }: HomePageProps) {
 
       <footer className="home-footer">
         <Link to="/" className="brand">
-          <span className="brand__mark">CE</span>
+          <BrandMark />
           <span>Cours En Ligne</span>
         </Link>
         <p>© 2026 Cours En Ligne · Plateforme de formation & classes virtuelles.</p>

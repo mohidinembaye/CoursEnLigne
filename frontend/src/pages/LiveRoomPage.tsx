@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AppShell } from '../components/AppShell'
+import { BrandMark } from '../components/BrandMark'
 import { LiveChatPanel } from '../components/LiveChatPanel'
 import { LiveKitStage } from '../components/LiveKitStage'
 import { Modal } from '../components/Modal'
@@ -472,7 +473,7 @@ export function LiveRoomPage({ user }: { user: User | null }) {
     <>
       <header className="site-header">
         <div className="site-header__inner">
-          <Link to="/" className="brand"><span className="brand__mark">CE</span><span>Cours En Ligne</span></Link>
+          <Link to="/" className="brand"><BrandMark /><span>Cours En Ligne</span></Link>
           <div className="header-menus">
             <Link to={backTarget} className="btn btn--ghost btn--sm">Retour</Link>
           </div>

@@ -54,17 +54,16 @@
 .brand:hover { color: var(--ink); }
 
 .brand__mark {
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-sm);
-  background-color: var(--accent);
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
   color: var(--accent-on);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgb(37 99 235 / 20%);
 }
 
 .brand__space {
@@ -381,7 +380,7 @@
 }
 .sidebar-brand { display: flex; align-items: center; gap: 11px; padding: 4px 8px 22px; color: var(--ink); }
 .sidebar-brand:hover { color: var(--ink); }
-.sidebar-brand__mark { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 13px; background: var(--accent); color: white; font-family: var(--font-heading); font-size: 14px; font-weight: 800; box-shadow: 0 5px 12px rgba(67, 56, 202, .2); }
+.sidebar-brand__mark { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 13px; background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); color: white; font-family: var(--font-heading); font-size: 14px; font-weight: 800; box-shadow: 0 5px 12px rgb(37 99 235 / 22%); }
 .sidebar-brand strong, .sidebar-brand small { display: block; }
 .sidebar-brand strong { font-family: var(--font-heading); font-size: 14px; font-weight: 800; letter-spacing: -.02em; }
 .sidebar-brand small { margin-top: 3px; color: var(--muted); font-size: 8px; font-weight: 700; letter-spacing: .1em; }

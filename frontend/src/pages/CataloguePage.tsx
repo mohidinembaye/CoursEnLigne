@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { BrandMark } from '../components/BrandMark'
 import { CourseSearchBar } from '../components/CourseSearchBar'
 import { Pagination } from '../components/Pagination'
 import { apiRequestFull } from '../services/api'
@@ -51,7 +52,7 @@ export function CataloguePage() {
     <main className="page">
       <header className="site-header">
         <div className="site-header__inner">
-          <Link to="/" className="brand"><span className="brand__mark">CE</span><span>Cours En Ligne</span></Link>
+          <Link to="/" className="brand"><BrandMark /><span>Cours En Ligne</span></Link>
           <div className="header-menus"><Link to="/login" className="btn btn--primary btn--sm">Connexion</Link></div>
         </div>
       </header>
